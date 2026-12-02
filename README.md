@@ -77,7 +77,7 @@ imports from this module rather than duplicating the logic, so the tested
 code and the live code are the same code, not two copies that can drift
 apart.
 
-Run `npm test`: seventeen steps in all. 15 logic assertions
+Run `npm test`: nineteen steps in all. 15 logic assertions
 (`tests/logic.test.mjs`, no network, no DOM), 27 concurrency assertion
 groups covering both Netlify Functions
 (`tests/blobs-concurrency.test.mjs`, added 2026-08-17, runs the real
@@ -96,9 +96,10 @@ accounted for), and 14 watched-drift assertion groups
 (`tests/watched-drift.test.mjs`, covering the tick button's own
 record-and-remove path, including the season-range logic that decides
 whether a later season of an already-logged show still counts as
-unwatched). Two more suites cover the Functions' requests and edit-key
+unwatched), and 9 watching-rows assertions (`tests/watching-rows.test.mjs`,
+added 2026-12-02). Two more suites cover the Functions' requests and edit-key
 writes (`tests/request-contract.test.mjs` and `tests/write-auth.test.mjs`).
-Then ten offline static checks, added over time: content drift
+Then eleven offline static checks, added over time: content drift
 (`scripts/check-content-drift.mjs`, About page's tracked-service count vs.
 `data/STREAMING_PROFILE.md`), a tap-target regression guard
 (`scripts/check-tap-targets.mjs`, added 2026-08-16, confirms the
@@ -127,7 +128,12 @@ picks-against-log check and a rows-against-exclusions check
 (`scripts/check-picks-against-log.mjs` and
 `scripts/check-rows-against-exclusions.mjs`, both added 2026-08-17, so a
 rebuild cannot recommend something already watched or keep shipping a row
-for a title that was removed), an em-dash check
+for a title that was removed), a watching-rows check
+(`scripts/check-watching-rows.mjs`, added 2026-12-02, fails the build when a
+title the live snapshot in `backups/live-records/latest.json` says is being
+watched has no Currently Watching row and no "finished" log entry, so a
+resync cannot quietly drop one, as happened to Kill Jackie on 2026-11-27),
+an em-dash check
 (`scripts/check-no-em-dash.mjs`, in character and entity form, across the
 public pages and the stylesheet), and a hardcoded-count check
 (`scripts/check-no-hardcoded-counts.mjs`, which fails the build if a public
@@ -141,7 +147,7 @@ where those actually run.
 `.github/workflows/test.yml` runs seven jobs:
 
 - **`test`**: on every push and pull request, plus a weekly cron.
-  `npm ci && npm test`, all seventeen offline steps above. This is the only
+  `npm ci && npm test`, all nineteen offline steps above. This is the only
   job that runs on push/PR. The five below are schedule/
   `workflow_dispatch`-only so they never race Netlify's deploy (see the
   workflow file's own comments for why that matters, confirmed the hard

@@ -143,16 +143,27 @@ boundary between the two.
 - `manifest.json`, `netlify.toml`, icon/PNG assets — static PWA/deploy
   config, nothing dynamic.
 - `tests/` and `scripts/` — what `npm test` runs (see `package.json` for the
-  exact chain): seven suites in `tests/` (logic, blobs-concurrency,
-  request-contract, write-auth, backup-guards, dismiss-drift, watched-drift)
-  and ten offline checks in `scripts/` (data-integrity, poster-coverage,
-  picks-against-log, rows-against-exclusions, pick-diversity, content-drift,
+  exact chain): eight suites in `tests/` (logic, blobs-concurrency,
+  request-contract, write-auth, backup-guards, dismiss-drift, watched-drift,
+  watching-rows) and eleven offline checks in `scripts/` (data-integrity,
+  poster-coverage, picks-against-log, rows-against-exclusions,
+  watching-rows, pick-diversity, content-drift,
   tap-targets, pick-meta-length, no-em-dash, no-hardcoded-counts). Assertion
   counts are not stated here on purpose: they drifted before. **Still not
   covered:** whether a poster URL resolves, whether a rendered tap target is
   44px, and whether the page looks right. Those need a browser. `npm test`
   passing does not mean the site is fine; the live check in "How to verify a
   deploy" is the control of record.
+- `scripts/check-watching-rows.mjs` (added 2026-12-02): every title that
+  `backups/live-records/latest.json` (the committed live snapshot) marks
+  "watching" needs a `.watching-row` with that data-title, unless
+  `data/STREAMING_LOG.md` has an entry for the same title and season ending
+  "· finished". Cause: the 2026-11-27 resync removed Kill Jackie's Coming
+  Soon row, its only static markup, and only the weekly live status-drift
+  check noticed, four days after the merge (PR #23). Replayed against that
+  resync's commit 52ced80, it fails on Kill Jackie. Read-only. A backup PR
+  that adds a new "watching" title will fail `npm test` until its row is
+  added: the same condition status-drift reports live, caught before merge.
 
 ## Deploy workflow
 
