@@ -57,11 +57,12 @@ on:
 
 permissions:
   contents: write
-  issues: write
   pull-requests: write
-  # 2026-08-16: issues:write and pull-requests:write are new. issues:write
-  # is used by the failure-reporting step in the smoke/status-drift jobs
-  # below (opens/updates a tracking issue). pull-requests:write is used only
+  # 2026-12-07: issues:write is gone. Failures no longer open tracking issues
+  # (see the note above `jobs:`); they go to the daily sites brief through
+  # the record-status job at the end of this file.
+  #
+  # 2026-08-16: pull-requests:write is used only
   # by the dismiss-drift job's auto-fix step, which opens a PR when it finds
   # and fixes real drift.
   #
@@ -89,9 +90,29 @@ permissions:
   # approve pull requests" must also be on, or the PR step fails even with
   # contents: write. Enabled 2026-08-16.
 
+# 2026-12-07: results go to the daily sites brief, not to Susan's inbox.
+# Each scheduled failure used to open or comment on a tracking issue and turn
+# the run red, and both emailed her. Her words: "i don't want more emails
+# tied to these checks they should ping you and you make updates and changes
+# after we've decided". Now each check writes its result as a step output
+# (scripts/record-check.mjs), the check jobs are continue-on-error so the run
+# stays green, and the record-status job writes every result to checks.json
+# on the check-status branch, which the brief reads. On a push or pull
+# request the tests still fail red, so a broken change cannot merge quietly.
+# The auto PRs (dismiss-drift, watched-drift, backup) are unchanged: they
+# are proposed fixes for Susan to merge, not failure alerts.
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    # tests_ok keeps the old gate: the live-network jobs below run only when
+    # the tests passed, as they did when a failing test job skipped them.
+    outputs:
+      check: tests
+      every_hours: "168"
+      report: ${{ steps.tests.outputs.report }}
+      tests_ok: ${{ steps.tests.outcome == 'success' }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -104,13 +125,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Red on a push or pull request, as before. On the weekly schedule a
+      # failure is recorded instead, so it reaches the brief, not an inbox.
       - name: Run tests
-        run: npm test
+        id: tests
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        run: node scripts/record-check.mjs run --check tests --every 168 -- npm test
         # As of 2026-08-16, `npm test` also runs check-tap-targets.mjs and
         # check-pick-meta-length.mjs (both offline, no network) alongside
         # the existing logic tests and content-drift check — see each
         # script's own header comment for what real, previously-hand-caught
         # bug each one is a trip-wire for.
+
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
 
   # 2026-08-14: closes the "no automated health check yet" gap roadmap.html
   # Phase 06 and guide.html step 06 both explicitly call out. Mirrors Vinyl
@@ -124,8 +154,17 @@ jobs:
   # not-yet-finished Netlify deploy.
   smoke:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    permissions:
+      contents: read
+    outputs:
+      check: smoke
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -135,30 +174,14 @@ jobs:
           node-version: '22'
 
       - name: Smoke test the live site
-        run: npm run smoke
+        id: check
+        run: node scripts/record-check.mjs run --check smoke --every 168 -- npm run smoke
 
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly smoke test failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `scripts/smoke.mjs failed against https://streamingscout.org on a scheduled run. ` +
-              `This checks that the live site is fundamentally healthy (home page loads, internal docs stay blocked, both API functions reachable and validating input), not that any specific recent change published. See the run log for which check(s) failed.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
 
   # 2026-08-28: wires scripts/check-deploy-fresh.mjs into CI. The script
   # itself existed since 2026-08-21 (written after vinylscout.org spent 8
@@ -176,8 +199,17 @@ jobs:
   # vinylscout.org.
   deploy-fresh:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    permissions:
+      contents: read
+    outputs:
+      check: deploy-fresh
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -187,29 +219,14 @@ jobs:
           node-version: '22'
 
       - name: Check the live site matches this commit
-        run: npm run check:deploy
+        id: check
+        run: node scripts/record-check.mjs run --check deploy-fresh --every 168 -- npm run check:deploy
 
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly deploy-freshness check failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `scripts/check-deploy-fresh.mjs found https://streamingscout.org serving something other than this commit (or could not reach it). This is the exact failure mode that left vinylscout.org frozen on a locked deploy for 8 days in 2026-08: every build succeeded and Netlify's API said the deploy was "ready", it just was not the one being served. Check the Netlify deploy log for a locked or stuck deploy before assuming this is a transient network blip. See the run log for which file(s) mismatched.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
 
   # 2026-08-16: closes the gap CLAUDE.md's 2026-08-08 entry documents — a
   # title marked "watching" live via /api/status only renders correctly
@@ -221,8 +238,17 @@ jobs:
   # placement as `smoke` (live-network, never push-triggered).
   status-drift:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    permissions:
+      contents: read
+    outputs:
+      check: status-drift
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -232,33 +258,14 @@ jobs:
           node-version: '22'
 
       - name: Check live "watching" status against index.html's static markup
-        run: node scripts/check-status-drift.mjs
+        id: check
+        run: node scripts/record-check.mjs run --check status-drift --every 168 -- node scripts/check-status-drift.mjs
 
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly status-drift check failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `check-status-drift.mjs found index.html and the live /api/status store disagreeing. It checks two directions; the run log says which one fired. ` +
-              `Direction 1, a title marked "watching" live with no matching static markup in index.html: it is only rendering via the fragile live/localStorage path this project has been bitten by twice before (CLAUDE.md 2026-08-10, 2026-08-11), and needs a real .watching-row added by hand with poster art and season/status text. ` +
-              `Direction 2, a title ticked "watched" live but still rendered in Currently Watching or In Theaters: either the row is stale, or the live flag is. Check actual viewing before assuming the page is at fault. Susan confirmed on 2026-08-17 that the tick means "seen it, take it away", and on a weekly release she may tick it while merely caught up, so the live flag is often the stale side (this happened 2026-08-16 with Reacher S4 and The Westies). ` +
-              `Note the narrow scope: Top Picks and Coming Soon rows for ticked titles are NOT reported here. The watched-drift job below fixes those automatically and opens a PR, and having both jobs fire on one condition meant a noisy tracking issue alongside a fix that was already waiting to be merged (run #63). What is left here is exactly the part that needs a person: whether a half-finished season should keep its row. ` +
-              `Neither direction is auto-fixed: both are content decisions.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
 
   # 2026-08-16: replaces the "Streaming Scout dismissed-title sync" Claude
   # Code Remote scheduled task referenced in CLAUDE.md's 2026-08-09 entry,
@@ -275,8 +282,15 @@ jobs:
   # merges a PR if one shows up.
   dismiss-drift:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: dismiss-drift
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -286,7 +300,8 @@ jobs:
           node-version: '22'
 
       - name: Fetch live dismissals, record them and drop their rows
-        run: node scripts/check-dismiss-drift.mjs --fix
+        id: check
+        run: node scripts/record-check.mjs run --check dismiss-drift --every 168 -- node scripts/check-dismiss-drift.mjs --fix
 
       - name: Open a PR if anything changed
         uses: peter-evans/create-pull-request@v8
@@ -314,35 +329,11 @@ jobs:
             Watching and In Theaters rows, never a future recommendation.
           labels: automated-pr
 
-      # 2026-08-28: same pattern as the smoke/status-drift jobs above. Until
-      # now this job (and watched-drift and backup below) had no failure
-      # alerting at all - a bad run just vanished into the Actions log,
-      # unlike smoke and status-drift, which were already tracked. Given
-      # this repo's own history of scheduled tasks silently ceasing to exist
-      # (CLAUDE.md 2026-08-09, 2026-08-16), silent failure here is the worse
-      # of the two risks. Catches either step above failing: the live fetch
-      # itself, or create-pull-request failing to push/open the PR.
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly dismiss-drift sync failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `The dismiss-drift job failed against https://streamingscout.org on a scheduled run. Either scripts/check-dismiss-drift.mjs --fix failed to read /api/dismiss, or the create-pull-request step failed to open the follow-up PR. This job is what carries a live dismissal into data/EXCLUDED_TITLES.md; a silent failure here means a dismissed title can reappear in the next Coming Soon/Top Picks rebuild with nothing to stop it. See the run log for which step failed.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
 
   # 2026-08-17: the tick-button counterpart to dismiss-drift above. Susan
   # confirmed the on-site tick means "seen it, take it away", not "I watched
@@ -364,8 +355,15 @@ jobs:
   # hand, which is worse than the bug it fixes.
   watched-drift:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: watched-drift
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -375,7 +373,8 @@ jobs:
           node-version: '22'
 
       - name: Record titles ticked live, and drop their Top Picks / Coming Soon rows
-        run: node scripts/check-watched-drift.mjs --fix
+        id: check
+        run: node scripts/record-check.mjs run --check watched-drift --every 168 -- node scripts/check-watched-drift.mjs --fix
 
       - name: Open a PR if anything was recorded
         uses: peter-evans/create-pull-request@v8
@@ -400,30 +399,11 @@ jobs:
             alone by design.
           labels: automated-pr
 
-      # 2026-08-28: same pattern as the smoke/status-drift jobs above - see
-      # the identical step on dismiss-drift for why this was missing and why
-      # it matters here specifically.
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly watched-drift sync failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `The watched-drift job failed against https://streamingscout.org on a scheduled run. Either scripts/check-watched-drift.mjs --fix failed to read /api/status, or the create-pull-request step failed to open the follow-up PR. This job is what carries a live "cleared" tick into data/STREAMING_LOG.md and drops the matching Top Picks/Coming Soon rows; a silent failure here means a title Susan already ticked away can keep getting recommended. See the run log for which step failed.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
 
   # 2026-08-17: closes the last item on roadmap.html Phase 06, "automated
   # backups are still ahead," and closes it against the hole that is actually
@@ -447,8 +427,15 @@ jobs:
   # a quiet week produces no PR.
   backup:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1')
+    if: needs.test.outputs.tests_ok == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 20 * * 1'))
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: backup
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
 
@@ -458,7 +445,8 @@ jobs:
           node-version: '22'
 
       - name: Snapshot the live watching/dismissed records
-        run: node scripts/backup-live-records.mjs
+        id: check
+        run: node scripts/record-check.mjs run --check backup --every 168 -- node scripts/backup-live-records.mjs
 
       - name: Open a PR if the snapshot changed
         uses: peter-evans/create-pull-request@v8
@@ -482,29 +470,24 @@ jobs:
             overwrite.
           labels: automated-pr
 
-      # 2026-08-28: same pattern as the smoke/status-drift jobs above - see
-      # the identical step on dismiss-drift for why this was missing. Doubly
-      # important here: backup-live-records.mjs's own refuse-to-shrink guard
-      # means a real data loss in the live stores surfaces as exactly this
-      # kind of silent job failure unless something reports it.
-      - name: Report failure as a GitHub issue
-        if: failure()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const title = "Weekly backup snapshot failed";
-            const { data: existing } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: "open", labels: "automated-check-failure",
-            });
-            const match = existing.find(i => i.title === title);
-            const body = `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-              `The backup job failed against https://streamingscout.org on a scheduled run. scripts/backup-live-records.mjs aborts on a failed/non-OK fetch, a malformed response, or a snapshot smaller than the last good one (a possible sign of real data loss in the live title-status/dismissed-titles stores, which have no other backup) - or the create-pull-request step failed to open the follow-up PR. See the run log for which one it was; a shrink is the case to treat as urgent.`;
-            if (match) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo,
-                title, body, labels: ["automated-check-failure"],
-              });
-            }
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Schedule, manual runs and pushes to main only. The only job here that
+  # writes for a check, and it writes only checks.json on the check-status
+  # branch: never main, never data. See scripts/record-check.mjs.
+  record-status:
+    needs: [test, smoke, deploy-fresh, status-drift, dismiss-drift, watched-drift, backup]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record
