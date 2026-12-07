@@ -202,9 +202,10 @@ where those actually run.
 
 **On the standing "Claude never pushes, only Susan pushes from her own
 Terminal" rule:** unchanged, and still applies to every interactive Claude
-session and scheduled Cowork task (the weekly artwork-sourcing sweep, for
-example, works on a dedicated branch and hands Susan a one-click
-PR-compare link instead of pushing to `main`). The `dismiss-drift` and
+session (an artwork pass, for example, works on a dedicated branch and
+hands Susan a one-click PR-compare link instead of pushing to `main`).
+Since 2026-11-25 no scheduled Claude task works on this repo: the only
+site routine is the read-only daily sites brief. The `dismiss-drift` and
 `backup` jobs above are a different trust boundary: they are this repo's own CI robot, acting
 through GitHub's automatically-scoped token within a single Actions run,
 the same pattern tools like Dependabot use. Neither is a Claude session

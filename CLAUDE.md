@@ -44,7 +44,8 @@ Claude app, as the `streaming-scout` Cowork skill bundle (`streaming-setup`,
 - **The scoring logic** (signature vs. generic genre weighting, actor-
   affinity bonus, the taste profile) is not in this repo in any form —
   not as a script, not as a data file. It runs inside the Cowork skill
-  bundle when Susan (or the Monday scheduled task) asks for a rebuild.
+  bundle when Susan asks for a rebuild (the Monday scheduled task was
+  retired 2026-11-25).
 - **`data/STREAMING_LOG.md`, `data/TASTE_PROFILE.md`, `data/STREAMING_PROFILE.md`,
   `data/EXCLUDED_TITLES.md`** — these ARE in this repo (see "Where the
   persistent data actually lives" below). Top Picks and Coming Soon in
@@ -390,3 +391,7 @@ At Susan's request (daily brief), index.html shows a note at the top when the wa
 ## 2026-12-07: README brought up to date
 
 Docs audit after the 7 Dec changes. README's CI section now lists eight jobs (adds `record-status`), drops the three "opens a tracking issue" lines, and says a backup shrink is recorded as a failure. The test count is twenty-one steps (adds `tests/stale-log.test.mjs` and `scripts/test-record-check.mjs`). A paragraph under "Is Top Picks / Coming Soon data static or dynamic?" explains the stale note and the `data-log-updated` step after every resync.
+
+## 2026-12-07: pages no longer describe the retired routines
+
+Susan deleted every older site routine on 2026-11-25. about.html's upkeep paragraph and guide.html's Scheduled tasks card now say: GitHub Actions on Mondays, one read-only daily review across the five sites, and everything else (artwork, resync, rebuild) on request. `scripts/check-content-drift.mjs` Check 4's task snapshot now holds only the daily brief, so a page that names Wednesday or Friday fails again. roadmap.html's weekly-upkeep phase is the roadmap pass's to update.

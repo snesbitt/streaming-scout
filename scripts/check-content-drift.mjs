@@ -346,17 +346,16 @@ function sentences(text) {
 {
   const DOW_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  // Snapshot taken 2026-08-21 via list_triggers. Only tasks that act on
-  // Streaming Scout are listed: a Vinyl Scout feed check and a data-broker
-  // recheck also run weekly on Susan's account but say nothing about this
-  // site's cadence, so including them would make this page claim upkeep it
-  // does not get.
+  // Snapshot updated 2026-12-07. On 2026-11-25 Susan deleted every older
+  // site routine (the Monday staleness report, the Wednesday artwork sweep,
+  // the Friday five-site review, the daily freshness sweep and the monthly
+  // audit). The one site routine left is the read-only daily sites brief,
+  // which names no weekday. Only tasks that act on Streaming Scout belong
+  // here. (2026-08-21 snapshot, for history: staleness report "30 13 * * 1",
+  // artwork sweep "7 17 * * 3", five-site review "0 13 * * 5", freshness
+  // sweep "0 11 * * *", audit "0 6 1 * *".)
   const SCHEDULED_TASKS = [
-    { name: "Streaming Scout, Monday watch-log staleness report", cron: "30 13 * * 1" },
-    { name: "Weekly Streaming Scout artwork sweep", cron: "7 17 * * 3" },
-    { name: "Weekly full-site review, five sites", cron: "0 13 * * 5" },
-    { name: "Daily freshness sweep, portfolio sites", cron: "0 11 * * *" },
-    { name: "Comprehensive end-to-end audit, all five sites", cron: "0 6 1 * *" },
+    { name: "Daily sites executive brief (read-only)", cron: "27 10 * * *" },
   ];
 
   // Day-of-week field only. "*" means "every day", which is a daily job and
@@ -399,7 +398,7 @@ function sentences(text) {
   // 4a: a page that describes the upkeep cadence must name every weekday that
   // actually has a job, not just the first one.
   const CADENCE_REGIONS = [
-    { file: "about.html", start: "Automated upkeep is spread", end: "</p>" },
+    { file: "about.html", start: "Automated upkeep runs", end: "</p>" },
     { file: "guide.html", start: ">Scheduled tasks<", end: "</ul>" },
   ];
 
