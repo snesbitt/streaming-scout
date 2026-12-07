@@ -77,7 +77,7 @@ imports from this module rather than duplicating the logic, so the tested
 code and the live code are the same code, not two copies that can drift
 apart.
 
-Run `npm test`: nineteen steps in all. 15 logic assertions
+Run `npm test`: twenty-one steps in all. 15 logic assertions
 (`tests/logic.test.mjs`, no network, no DOM), 27 concurrency assertion
 groups covering both Netlify Functions
 (`tests/blobs-concurrency.test.mjs`, added 2026-08-17, runs the real
@@ -96,8 +96,13 @@ accounted for), and 14 watched-drift assertion groups
 (`tests/watched-drift.test.mjs`, covering the tick button's own
 record-and-remove path, including the season-range logic that decides
 whether a later season of an already-logged show still counts as
-unwatched), and 9 watching-rows assertions (`tests/watching-rows.test.mjs`,
-added 2026-12-02). Two more suites cover the Functions' requests and edit-key
+unwatched), 9 watching-rows assertions (`tests/watching-rows.test.mjs`,
+added 2026-12-02), 7 stale-log assertions (`tests/stale-log.test.mjs`,
+added 2026-12-07, covers the "watch history last synced" note and fails
+when `index.html`'s `data-log-updated` no longer matches the "Last updated"
+line in `data/STREAMING_LOG.md`), and the check-recorder tests
+(`scripts/test-record-check.mjs`, added 2026-12-07, which also fail if a
+scheduled job opens a GitHub issue again). Two more suites cover the Functions' requests and edit-key
 writes (`tests/request-contract.test.mjs` and `tests/write-auth.test.mjs`).
 Then eleven offline static checks, added over time: content drift
 (`scripts/check-content-drift.mjs`, About page's tracked-service count vs.
@@ -144,10 +149,10 @@ where those actually run.
 
 ## GitHub Actions / CI (added 2026-08-16, extending the 2026-08-07/08-14 work)
 
-`.github/workflows/test.yml` runs seven jobs:
+`.github/workflows/test.yml` runs eight jobs:
 
 - **`test`**: on every push and pull request, plus a weekly cron.
-  `npm ci && npm test`, all nineteen offline steps above. This is the only
+  `npm ci && npm test`, all twenty-one offline steps above. This is the only
   job that runs on push/PR. The five below are schedule/
   `workflow_dispatch`-only so they never race Netlify's deploy (see the
   workflow file's own comments for why that matters, confirmed the hard
@@ -157,17 +162,16 @@ where those actually run.
   site: home page loads, internal docs stay blocked, both API Functions
   reachable and validating input, and, added 2026-08-16, every Currently
   Watching row has real poster art wired in rather than the monogram
-  fallback. Opens/updates a tracking GitHub issue on failure.
+  fallback.
 - **`deploy-fresh`**: weekly + on-demand, after `test`. Fetches the live
   pages and compares each one with the same file in this commit
   (`scripts/check-deploy-fresh.mjs`), so a deploy that built but never
-  published is caught. Opens or updates a tracking issue on failure.
+  published is caught.
 - **`status-drift`**: weekly + on-demand. Checks whether anything marked
   "watching" live via `/api/status` is missing a matching static
   `.watching-row` in `index.html` (the exact gap behind two real bugs,
   CLAUDE.md's 2026-08-10 and 2026-08-11 entries). Report-only, since a real
-  fix needs editorial judgment about poster art and season text. Opens or
-  updates a tracking issue on failure.
+  fix needs editorial judgment about poster art and season text.
 - **`dismiss-drift`**: weekly + on-demand. Checks whether anything
   dismissed live via `/api/dismiss` is missing from
   `data/EXCLUDED_TITLES.md`. This one auto-fixes: it's a purely mechanical
@@ -184,9 +188,17 @@ where those actually run.
   opens a PR when they have changed. These records live only inside Netlify
   Blobs and had no backup at all; `data/` has been version-controlled since
   July, so git already covers that side. The script refuses to overwrite a
-  good snapshot with a smaller or empty one (a shrink fails the job rather
-  than quietly replacing the copy you would restore from) and writes nothing
+  good snapshot with a smaller or empty one (a shrink is recorded as a
+  failure rather than quietly replacing the copy you would restore from) and writes nothing
   when nothing changed, so a quiet week produces no PR.
+- **`record-status`**: after the seven above, on schedule, manual runs
+  and pushes to main (never on a pull request). Added 2026-12-07. The
+  scheduled checks no longer open GitHub issues or turn the run red, because
+  both emailed Susan. Each check step runs through
+  `scripts/record-check.mjs run`, and this job writes every result to
+  `checks.json` on the `check-status` branch, which the daily sites brief
+  reads. It is the only job that writes for a check, and it writes nothing
+  else. A failing test on a push or pull request still fails red.
 
 **On the standing "Claude never pushes, only Susan pushes from her own
 Terminal" rule:** unchanged, and still applies to every interactive Claude
@@ -227,6 +239,16 @@ hiding the row locally via `localStorage`. That's the only `fetch()` on
 the page. Making a dismissal stick through the *next* weekly rebuild used
 to require updating `data/EXCLUDED_TITLES.md` by hand; as of 2026-08-16
 the `dismiss-drift` CI job (see above) does this automatically via a PR.
+
+Since 2026-12-07 the page also says when its watch history is old. When
+the "Last updated" date in `data/STREAMING_LOG.md` is more than 7 days
+back, a note at the top of the home page gives the sync date and how many
+days ago it was. The page cannot read `data/` (netlify.toml blocks it), so
+the date is copied into `index.html` as `data-log-updated` on
+`#stale-log`. **After every resync, change that attribute in the same
+commit as the log.** `tests/stale-log.test.mjs` fails until the two match,
+and the `index.html` change is also what makes a resync deploy, since a
+push that touches only `.md` files skips the build.
 
 ## Before treating this as authoritative
 

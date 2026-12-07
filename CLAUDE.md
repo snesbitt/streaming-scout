@@ -386,3 +386,7 @@ Susan asked for no more emails from these checks: "they should ping you and you 
 ## 2026-12-07: stale watch-history note on the home page
 
 At Susan's request (daily brief), index.html shows a note at the top when the watch history is more than 7 days old ("Watch history last synced Nov 27, 2026, 10 days ago..."). The page cannot read `data/STREAMING_LOG.md` (netlify.toml 404s `/data/*`), so the sync date is baked into `index.html` as `data-log-updated` on `#stale-log`, and `tests/stale-log.test.mjs` fails until it equals the log's "Last updated" date. **After every sync, set `data-log-updated` to the new date in the same commit.** That also matters for deploys: a log-only push skips the deploy (`scripts/netlify-ignore.sh`), but the index.html change makes it go live. The date logic is `logAgeDays` and `staleLogMessage` in `src/logic.mjs` (viewer's local calendar days; a missing or malformed date shows nothing). The note only informs: a resync still needs Susan's Mac and signed-in browser. guide.html step 06 mentions the note.
+
+## 2026-12-07: README brought up to date
+
+Docs audit after the 7 Dec changes. README's CI section now lists eight jobs (adds `record-status`), drops the three "opens a tracking issue" lines, and says a backup shrink is recorded as a failure. The test count is twenty-one steps (adds `tests/stale-log.test.mjs` and `scripts/test-record-check.mjs`). A paragraph under "Is Top Picks / Coming Soon data static or dynamic?" explains the stale note and the `data-log-updated` step after every resync.
