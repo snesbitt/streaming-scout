@@ -54,3 +54,34 @@ export function mergeDismissedTitles(current, incoming) {
   }
   return { list: merged, changed };
 }
+
+// 2026-12-07: the stale watch-history warning. index.html carries the
+// date of data/STREAMING_LOG.md's "Last updated" line as data-log-updated
+// (tests/stale-log.test.mjs keeps the two equal), and the page shows a
+// visible note when that date is more than LOG_STALE_AFTER_DAYS old on the
+// day it is viewed. The note only informs: a resync needs Susan's Mac and
+// her signed-in browser. Calendar days in the viewer's local time; a
+// missing or malformed date returns null and shows nothing, rather than a
+// warning built on a bad date.
+export const LOG_STALE_AFTER_DAYS = 7;
+
+export function logAgeDays(dateStr, today = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) return null;
+  const stamp = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(stamp.getTime())) return null;
+  const day = new Date(today);
+  day.setHours(0, 0, 0, 0);
+  return Math.round((day - stamp) / 86400000);
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// The note's text, or "" when the history is fresh enough (or the date is
+// unusable). Same date style as the rest of the page ("Nov 27, 2026").
+export function staleLogMessage(dateStr, today = new Date()) {
+  const age = logAgeDays(dateStr, today);
+  if (age === null || age <= LOG_STALE_AFTER_DAYS) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return `Watch history last synced ${MONTHS[m - 1]} ${d}, ${y}, ${age} days ago. ` +
+    "Picks and Currently Watching may miss anything watched since.";
+}
