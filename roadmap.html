@@ -41,13 +41,13 @@
   <div class="wrap">
     <p class="eyebrow">Roadmap</p>
     <h1 class="page-title">What is built, and what is still open.</h1>
-    <p class="lede">The site runs. Recommendations, the dashboard, the weekly upkeep and the backend behind it are all in use. One service is half connected and two ideas are still ahead. Each item below says what it does for you rather than how it works.</p>
+    <p class="lede">The site runs. Nine phases are done. One is next: a scoring formula you could check by hand. Two are parked, because Claude or a reported log already covers them. Numbers stay as first given, so they do not run in order.</p>
 
     <div class="phase-group">
       <h2 class="section-title">Done</h2>
 
       <section class="phase phase--live" id="recommendations">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">1</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Recommendations from what you actually watched</h3>
@@ -59,7 +59,7 @@
       </section>
 
       <section class="phase phase--live" id="dashboard">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">2</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">A page that works on your phone</h3>
@@ -71,7 +71,7 @@
       </section>
 
       <section class="phase phase--live" id="domain">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">3</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Its own address</h3>
@@ -83,7 +83,7 @@
       </section>
 
       <section class="phase phase--live" id="weekly-upkeep">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">4</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Weekly upkeep that runs itself</h3>
@@ -95,7 +95,7 @@
       </section>
 
       <section class="phase phase--live" id="full-history">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">8</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Rebuilt on the full history</h3>
@@ -106,7 +106,7 @@
       </section>
 
       <section class="phase phase--live" id="backend">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">6</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Choices that stick, and checks that catch mistakes</h3>
@@ -118,7 +118,7 @@
       </section>
 
       <section class="phase phase--live" id="tracked-services">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">10</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">The service list matches your subscriptions</h3>
@@ -129,7 +129,7 @@
       </section>
 
       <section class="phase phase--live" id="protect-changes">
-        <div class="phase__rail">✓</div>
+        <div class="phase__rail">7</div>
         <div class="phase__body">
           <div class="phase__head">
             <h3 class="phase__name">Protect saved changes</h3>
@@ -139,49 +139,57 @@
           <p class="phase__covers">Shipped 23 August 2026. Anyone with the link could dismiss a title or mark one watched, which seemed low stakes when a "not interested" flag was all it changed. It stopped being low stakes once a weekly job began carrying those choices into the permanent record and deleting rows from the page. Dismissing and marking watched now need an edit key, asked for once per device rather than once per visit, because a per-visit prompt is what got Vinyl Scout's wishlist writes opened up in the first place. Same mechanism as Vinyl Scout, its own separate key. Browsing, filtering and the whole watch log stay open to anyone with the link, no account and no key. One thing worth knowing: a refused write used to fail quietly, since the browser counts a rejection as a completed request, so a wrong key would have stopped syncing while the page still looked fine. It now says so and asks again.</p>
         </div>
       </section>
-    </div>
-
-    <div class="phase-group">
-      <h2 class="section-title">In progress</h2>
-
-      <section class="phase phase--progress" id="hulu">
-        <div class="phase__rail">●</div>
-        <div class="phase__body">
-          <div class="phase__head">
-            <h3 class="phase__name">Hulu, fully connected</h3>
-            <span class="phase__status phase__status--progress">In progress</span>
+        <section class="phase phase--live" id="fewer-silent-failures">
+          <div class="phase__rail">11</div>
+          <div class="phase__body">
+            <div class="phase__head">
+              <h3 class="phase__name">Fewer quiet failures</h3>
+              <span class="phase__status phase__status--live">Live</span>
+            </div>
+            <p class="phase__focus">The page says when it is out of date</p>
+            <p class="phase__covers">Shipped 2026-12-07. The 27 November resync left Kill Jackie without a Currently Watching row, while the live record still said watching. A check now stops any resync that drops a Currently Watching row (2026-12-02). The page also shows a note when the watch history is more than 7 days old, because the history needs your signed-in browser and can fall behind. Films in In Theaters now retire 8 weeks after they open (2026-11-14). And the scheduled checks stopped sending email: each one writes pass or fail to a small status file that the daily sites brief reads.</p>
           </div>
-          <p class="phase__focus">Schedules yes, history not yet</p>
-          <p class="phase__covers">Hulu joined the tracked list on 14 August, so its upcoming releases already show up. Its watch history does not sync yet. The first live attempt ran into a signed-out session and a history page Hulu has retired; the page it should use instead is now recorded, so what remains is one change to the sync step and being signed in when it runs.</p>
-        </div>
-      </section>
+        </section>
     </div>
 
     <div class="phase-group">
       <h2 class="section-title">Next</h2>
-
-      <section class="phase phase--future" id="browse-log">
-        <div class="phase__rail">○</div>
-        <div class="phase__body">
-          <div class="phase__head">
-            <h3 class="phase__name">Browse the full watch log</h3>
-            <span class="phase__status phase__status--future">Next</span>
+        <section class="phase phase--future" id="scoring-formula">
+          <div class="phase__rail">9</div>
+          <div class="phase__body">
+            <div class="phase__head">
+              <h3 class="phase__name">A scoring formula on paper</h3>
+              <span class="phase__status phase__status--future">Future</span>
+            </div>
+            <p class="phase__focus">Any match percentage, worked out by hand</p>
+            <p class="phase__covers">Match percentages are worked out fresh at each rebuild from the same written rules. A stored formula with fixed weights would make any score reproducible by hand, the way flight scoring already works on Travel Intelligence. It goes first because it replaces a guess with a rule. Deciding which genre a brand new title belongs to stays a judgment call.</p>
           </div>
-          <p class="phase__covers">Today you see the recommendation. This adds a searchable view of everything logged, filterable by service, genre or actor, so you can see the history a pick came from.</p>
-        </div>
-      </section>
-
-      <section class="phase phase--future" id="scoring-formula">
-        <div class="phase__rail">○</div>
-        <div class="phase__body">
-          <div class="phase__head">
-            <h3 class="phase__name">A scoring formula on paper</h3>
-            <span class="phase__status phase__status--future">Next</span>
+        </section>
+        <section class="phase phase--future" id="hulu">
+          <div class="phase__rail">10a</div>
+          <div class="phase__body">
+            <div class="phase__head">
+              <h3 class="phase__name">Hulu watch history</h3>
+              <span class="phase__status phase__status--future">Future</span>
+            </div>
+            <p class="phase__focus">Parked: logged from what you report</p>
+            <p class="phase__covers">Parked on 2026-12-07. Hulu joined the tracked list on 14 August, so its upcoming releases show up. Its history sync has never worked: the first live try met a signed-out session and a history page Hulu has retired. What you watch on Hulu is logged from what you report, the same as Apple TV+, and that has been enough. This comes back only if the reported log starts to miss things.</p>
           </div>
-          <p class="phase__covers">Match percentages are worked out fresh at each rebuild from the same written rules. Turning that into a stored formula with fixed weights would make any score reproducible by hand, the way flight scoring already works on Travel Intelligence. Deciding which genre a brand new title belongs to stays a judgment call.</p>
-        </div>
-      </section>
-    </div>
+        </section>
+        <section class="phase phase--future" id="browse-log">
+          <div class="phase__rail">5</div>
+          <div class="phase__body">
+            <div class="phase__head">
+              <h3 class="phase__name">Browse the full watch log</h3>
+              <span class="phase__status phase__status--future">Future</span>
+            </div>
+            <p class="phase__focus">Parked: ask Claude instead</p>
+            <p class="phase__covers">Parked on 2026-12-07. The plan was a searchable page of everything logged, filterable by service, genre or actor. Claude can already answer those questions from the watch log in one message, on any phone, with no new page to build or keep up. A page comes back only if asking stops being enough.</p>
+          </div>
+        </section>
+
+      
+          </div>
 
   </div>
 </main>

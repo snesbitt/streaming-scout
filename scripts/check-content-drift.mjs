@@ -592,6 +592,8 @@ function sentences(text) {
     ahead: (prose.match(/(\w+) (?:is|are) still ahead/) || []),
   };
 
+  // With nothing in progress the summary may leave that sentence out (2026-12-07).
+  if (claim && !claim.progress[1] && real.progress === 0) claim.progress = [null, "zero"];
   if (!claim || !claim.done[1] || !claim.done[2] || !claim.progress[1] || !claim.ahead[1]) {
     failures.push(
       'about.html: could not read the roadmap summary in the "roadmap-link" section ("N of M items are done", ' +
