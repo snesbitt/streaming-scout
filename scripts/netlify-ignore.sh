@@ -13,7 +13,7 @@
 #   fonts/**      self-hosted Lora files, referenced by every page's <style>
 #   posters/**    locally-hosted poster art (e.g. posters/tucci-in-italy.jpg)
 #   apple-touch-icon.png, favicon-32.png, icon-192.png, icon-512.png
-#   manifest.json
+#   manifest.json, robots.txt
 #   netlify/**, netlify.toml, package.json/package-lock.json
 # Doc/dev-only churn skips the deploy: *.md.
 #
@@ -46,6 +46,7 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   posters \
   apple-touch-icon.png favicon-32.png icon-192.png icon-512.png \
   manifest.json \
+  robots.txt \
   netlify \
   netlify.toml \
   package.json package-lock.json
