@@ -35,6 +35,9 @@
   <div class="wrap">
     <h1 class="sr-only">Streaming Scout: what to watch next, ranked against your own history</h1>
 
+    <!-- data-log-updated is the date on data/STREAMING_LOG.md's "Last updated" line. Change both together when you sync; tests/stale-log.test.mjs fails until they match. -->
+    <p class="stale-log" id="stale-log" data-log-updated="2026-11-27" role="status" hidden></p>
+
     <section class="block" id="right-now">
       <h2 class="section-title">Right Now</h2>
       <div class="grid2">
@@ -277,8 +280,17 @@
 
 <div id="ss-toast" class="ss-toast"></div>
 <script type="module">
-import { isReleased, serviceLabelFromBadgeTitle, newPickScoreLabel } from './src/logic.mjs';
+import { isReleased, serviceLabelFromBadgeTitle, newPickScoreLabel, staleLogMessage } from './src/logic.mjs';
 (function () {
+  // 2026-12-07: show a note when the watch history is more than 7 days old.
+  var staleNote = document.getElementById('stale-log');
+  if (staleNote) {
+    var staleText = staleLogMessage(staleNote.dataset.logUpdated);
+    if (staleText) {
+      staleNote.textContent = staleText;
+      staleNote.hidden = false;
+    }
+  }
   var KEY = 'ssDismissedTitles';
   var STATUS_KEY = 'ssTitleStatus';
   // 2026-07-31: title/meta reach here from POST /api/status (open, no auth
