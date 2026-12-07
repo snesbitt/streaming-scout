@@ -14,8 +14,8 @@
 //
 // Not checked here, deliberately: the live-records backup. That job commits
 // to the auto/live-records-backup branch, not main, so a main checkout can't
-// see its latest snapshot — the Monday watch-log staleness report in test.yml
-// covers it from the Actions side instead.
+// see its latest snapshot. The `backup` job in test.yml covers it from the
+// Actions side instead, and records its result in checks.json.
 //
 // Deliberately NOT wired into `npm test`: these thresholds fail on the
 // calendar, not on the code. Netflix/Prime syncing needs Susan's logged-in
