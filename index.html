@@ -36,7 +36,7 @@
     <h1 class="sr-only">Streaming Scout: what to watch next, ranked against your own history</h1>
 
     <!-- data-log-updated is the date on data/STREAMING_LOG.md's "Last updated" line. Change both together when you sync; tests/stale-log.test.mjs fails until they match. -->
-    <p class="stale-log" id="stale-log" data-log-updated="2026-11-27" role="status" hidden></p>
+    <p class="stale-log" id="stale-log" data-log-updated="2026-12-15" role="status" hidden></p>
 
     <section class="block" id="right-now">
       <h2 class="section-title">Right Now</h2>
@@ -83,27 +83,9 @@
         <div class="card">
           <h3 class="card-title">Currently Watching</h3>
           <div class="watching-list" id="watching-list">
-          <div class="watching-row" data-title="The Westies">
-            <div class="poster-wrap"><div class="poster-mono">WE</div><img decoding="async" width="1000" height="1500" src="https://m.media-amazon.com/images/M/MV5BM2FhMGFlOTktZDVkNi00ZTIxLTkzZDctYzM0YTNlOTAyYjJjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="The Westies poster" onerror="this.remove()"></div>
-            <div class="watching-info"><span><span class="watching-title">The Westies</span><span class="watching-meta">Season 1 &middot; season complete &middot; in progress</span></span><span class="watching-badge">MGM+</span></div>
-            <button type="button" class="row-dismiss" title="Watched: remove The Westies" aria-label="Watched: remove The Westies" onclick="ssDismiss(this)">&times;</button>
+          <!-- 2026-12-15: the static rows here were all shows Susan has finished (The Westies, Grantchester S11, Ted Lasso S4, The Hardacres S2). Add a row only for something she is watching now; ▶ on any pick adds one with its real poster. -->
           </div>
-          <div class="watching-row" data-title="Grantchester, season 11">
-            <div class="poster-wrap"><div class="poster-mono">GC</div><img decoding="async" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/5Itrb1x7OiA5A0XUreRuevR1hA6.jpg" alt="Grantchester season 11 poster" onerror="this.remove()"></div>
-            <div class="watching-info"><span><span class="watching-title">Grantchester, season 11</span><span class="watching-meta">Final season · season complete · in progress</span></span><span class="watching-badge">PBS Masterpiece</span></div>
-            <button type="button" class="row-dismiss" title="Watched: remove Grantchester, season 11" aria-label="Watched: remove Grantchester, season 11" onclick="ssDismiss(this)">&times;</button>
-          </div>
-          <div class="watching-row" data-title="Ted Lasso, season 4">
-            <div class="poster-wrap"><div class="poster-mono">TL</div><img decoding="async" width="1000" height="1500" src="posters/ted-lasso-s4.jpg" alt="Ted Lasso season 4 poster" onerror="this.remove()"></div>
-            <div class="watching-info"><span><span class="watching-title">Ted Lasso, season 4</span><span class="watching-meta">Season 4 · season complete · in progress</span></span><span class="watching-badge">Apple TV+</span></div>
-            <button type="button" class="row-dismiss" title="Watched: remove Ted Lasso, season 4" aria-label="Watched: remove Ted Lasso, season 4" onclick="ssDismiss(this)">&times;</button>
-          </div>
-          <div class="watching-row" data-title="The Hardacres, season 2">
-            <div class="poster-wrap"><div class="poster-mono">HD</div><img decoding="async" width="1000" height="1500" src="https://m.media-amazon.com/images/M/MV5BMjNhZTZkMDUtYTdkMy00NzA1LTg2MjQtOGZmMmNmNDU0ZjFkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="The Hardacres poster" onerror="this.remove()"></div>
-            <div class="watching-info"><span><span class="watching-title">The Hardacres, season 2</span><span class="watching-meta">Season 2 · season complete · in progress</span></span><span class="watching-badge">BritBox</span></div>
-            <button type="button" class="row-dismiss" title="Watched: remove The Hardacres, season 2" aria-label="Watched: remove The Hardacres, season 2" onclick="ssDismiss(this)">&times;</button>
-          </div>
-          </div>
+          <p id="ss-empty-note-watching" class="pick-meta" style="display:none; padding:6px 2px 0;">Nothing in progress right now. Press &#9654; on any pick to add it here.</p>
         </div>
       </div>
     </section>
@@ -128,6 +110,33 @@
               <div class="pick-top"><span class="pick-title">Line of Duty</span><span class="pick-score">BritBox</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Line of Duty" aria-label="Currently watching: Line of Duty" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Line of Duty" aria-label="Mark watched: Line of Duty" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Line of Duty" aria-label="Not interested: remove Line of Duty" onclick="ssDismiss(this)">&times;</button></span></div>
               <p class="pick-meta">Series &middot; Police Corruption, Anti-Corruption Unit, Procedural</p>
               <p class="pick-cast"><strong>Cast</strong>Martin Compston, Vicky McClure, Adrian Dunbar. Criminal Record's subject at full length, coppers investigating coppers. The dark end of your British crime shelf, not the village end. &middot; <a class="pick-open" href="https://www.britbox.com/us/" target="_blank" rel="noopener">Open BritBox &#8599;</a></p>
+            </div>
+          </div>
+
+          <div class="pick-row" data-title="12 12 12">
+            <div class="poster-wrap"><div class="poster-mono">12</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg" alt="12 12 12 poster" onerror="this.remove()"></div>
+            <div class="pick-body">
+              <div class="pick-top"><span class="pick-title">12 12 12</span><span class="pick-score">Apple TV+</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: 12 12 12" aria-label="Currently watching: 12 12 12" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: 12 12 12" aria-label="Mark watched: 12 12 12" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove 12 12 12" aria-label="Not interested: remove 12 12 12" onclick="ssDismiss(this)">&times;</button></span></div>
+              <p class="pick-meta">Series &middot; Heist Thriller, Action, Eight Parts</p>
+              <p class="pick-cast"><strong>Cast</strong>Anthony Mackie, Jamie Dornan, Agathe Rousselle. You watched all of The Gentlemen season 2 in three days, and this is the same crime-caper pull. Weekly on Apple TV+ since Nov 13 &middot; <a class="pick-open" href="https://tv.apple.com/search?term=12%2012%2012" target="_blank" rel="noopener">Open Apple TV+ &#8599;</a></p>
+            </div>
+          </div>
+
+          <div class="pick-row" data-title="East of Eden">
+            <div class="poster-wrap"><div class="poster-mono">EE</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/axdUor6gLMTrrB1UF4Qfy0TTSyX.jpg" alt="East of Eden poster" onerror="this.remove()"></div>
+            <div class="pick-body">
+              <div class="pick-top"><span class="pick-title">East of Eden</span><span class="pick-score">Netflix</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: East of Eden" aria-label="Currently watching: East of Eden" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: East of Eden" aria-label="Mark watched: East of Eden" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove East of Eden" aria-label="Not interested: remove East of Eden" onclick="ssDismiss(this)">&times;</button></span></div>
+              <p class="pick-meta">Limited series &middot; Literary Period Drama, Steinbeck Adaptation, Family Saga</p>
+              <p class="pick-cast"><strong>Cast</strong>Florence Pugh, Christopher Abbott, Mike Faist, Ciar&aacute;n Hinds. Zoe Kazan's seven-part Steinbeck, the literary end of your period shelf. All episodes out since Oct 1 &middot; <a class="pick-open" href="https://www.netflix.com/search?q=East%20of%20Eden" target="_blank" rel="noopener">Open Netflix &#8599;</a></p>
+            </div>
+          </div>
+
+          <div class="pick-row" data-title="Jean-Michel Basquiat">
+            <div class="poster-wrap"><div class="poster-mono">JB</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/cajYwxP5Fj4v5fFL3Jr7EqUcLdG.jpg" alt="Jean-Michel Basquiat poster" onerror="this.remove()"></div>
+            <div class="pick-body">
+              <div class="pick-top"><span class="pick-title">Jean-Michel Basquiat</span><span class="pick-score">Netflix</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Jean-Michel Basquiat" aria-label="Currently watching: Jean-Michel Basquiat" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Jean-Michel Basquiat" aria-label="Mark watched: Jean-Michel Basquiat" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Jean-Michel Basquiat" aria-label="Not interested: remove Jean-Michel Basquiat" onclick="ssDismiss(this)">&times;</button></span></div>
+              <p class="pick-meta">Film &middot; Art Documentary, Artist Portrait</p>
+              <p class="pick-cast"><strong>Cast</strong>A portrait of the painter, out Dec 11. Your art-and-design interest at full strength: you watched The Andy Warhol Diaries and Mr. Scorsese, and went back to Avedon on Dec 11 &middot; <a class="pick-open" href="https://www.netflix.com/search?q=Basquiat" target="_blank" rel="noopener">Open Netflix &#8599;</a></p>
             </div>
           </div>
 
@@ -158,6 +167,34 @@
           <div class="soon-body">
             <div class="soon-top"><span class="soon-title">Only Murders in the Building, season 6</span><span class="pick-score">92%</span><span class="soon-date confirmed">Dec 8, 2026</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Only Murders" aria-label="Currently watching: Only Murders" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Only Murders" aria-label="Mark watched: Only Murders" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Only Murders" aria-label="Not interested: remove Only Murders" onclick="ssDismiss(this)">&times;</button></span></div>
             <p class="pick-meta">Hulu &middot; Steve Martin, Martin Short, Selena Gomez, with Olivia Colman, Meryl Streep and David Tennant guesting &middot; the London season, date via The Viewer's Perspective. You're caught up through S5</p>
+          </div>
+        </div>
+        <div class="soon-row" data-title="KISS: End of the Road" data-date="2026-12-18">
+          <div class="poster-wrap soon"><div class="poster-mono">KI</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/nCktjSwi5v4nD5qdfUSz75EonQX.jpg" alt="KISS: End of the Road poster" onerror="this.remove()"></div>
+          <div class="soon-body">
+            <div class="soon-top"><span class="soon-title">KISS: End of the Road</span><span class="soon-date confirmed">Dec 18, 2026</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: KISS: End of the Road" aria-label="Currently watching: KISS: End of the Road" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: KISS: End of the Road" aria-label="Mark watched: KISS: End of the Road" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove KISS: End of the Road" aria-label="Not interested: remove KISS: End of the Road" onclick="ssDismiss(this)">&times;</button></span></div>
+            <p class="pick-meta">Netflix &middot; Gene Simmons, Paul Stanley &middot; the farewell-tour documentary, date via What's on Netflix. Your music-doc vein, the same shelf as Becoming Led Zeppelin</p>
+          </div>
+        </div>
+        <div class="soon-row" data-title="Beyond Society" data-date="2026-12-18">
+          <div class="poster-wrap soon"><div class="poster-mono">BS</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg" alt="Beyond Society poster" onerror="this.remove()"></div>
+          <div class="soon-body">
+            <div class="soon-top"><span class="soon-title">Beyond Society</span><span class="soon-date confirmed">Dec 18, 2026</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Beyond Society" aria-label="Currently watching: Beyond Society" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Beyond Society" aria-label="Mark watched: Beyond Society" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Beyond Society" aria-label="Not interested: remove Beyond Society" onclick="ssDismiss(this)">&times;</button></span></div>
+            <p class="pick-meta">Netflix &middot; from J.A. Bayona &middot; three-part documentary on the Andes crash survivors' lives after Society of the Snow, date via What's on Netflix. History told by the people in it</p>
+          </div>
+        </div>
+        <div class="soon-row" data-title="Ludwig, Christmas special" data-date="2026-12-27">
+          <div class="poster-wrap soon"><div class="poster-mono">LU</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/6xpAG4tJKhRT6y2Uxw2nAJareoQ.jpg" alt="Ludwig, Christmas special poster" onerror="this.remove()"></div>
+          <div class="soon-body">
+            <div class="soon-top"><span class="soon-title">Ludwig, Christmas special</span><span class="soon-date confirmed">Dec 27, 2026</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Ludwig" aria-label="Currently watching: Ludwig" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Ludwig" aria-label="Mark watched: Ludwig" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Ludwig" aria-label="Not interested: remove Ludwig" onclick="ssDismiss(this)">&times;</button></span></div>
+            <p class="pick-meta">BritBox &middot; David Mitchell, Anna Maxwell Martin, with David Suchet guesting &middot; date via Brit + Co. Puzzle-setter turned detective; series 1 is in your Prime history</p>
+          </div>
+        </div>
+        <div class="soon-row" data-title="I, Jack Wright, season 2">
+          <div class="poster-wrap soon"><div class="poster-mono">JW</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/yWo8QNGADcVRFiWFn0vDE8u9BQS.jpg" alt="I, Jack Wright, season 2 poster" onerror="this.remove()"></div>
+          <div class="soon-body">
+            <div class="soon-top"><span class="soon-title">I, Jack Wright, season 2</span><span class="soon-date tbd">Date TBA</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: I, Jack Wright" aria-label="Currently watching: I, Jack Wright" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: I, Jack Wright" aria-label="Mark watched: I, Jack Wright" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove I, Jack Wright" aria-label="Not interested: remove I, Jack Wright" onclick="ssDismiss(this)">&times;</button></span></div>
+            <p class="pick-meta">BritBox &middot; John Simm, Nikki Amuka-Bird &middot; listed for December by Brit + Co, but Tellyvisions says late 2026 or early 2027, so no firm date. You watched series 1</p>
           </div>
         </div>
         <div class="soon-row" data-title="Babylon Berlin, season 5">
@@ -199,8 +236,8 @@
                 <div class="soon-row" data-title="Shetland, series 11">
           <div class="poster-wrap soon"><div class="poster-mono">SH</div><img decoding="async" loading="lazy" width="1000" height="1500" src="https://image.tmdb.org/t/p/w500/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg" alt="Shetland, series 11 poster" onerror="this.remove()"></div>
           <div class="soon-body">
-            <div class="soon-top"><span class="soon-title">Shetland, series 11</span><span class="soon-date unconfirmed">UK only so far</span><span class="avail-badge avail-pay" title="Not yet confirmed on any of your tracked services" aria-label="Not yet confirmed on any of your tracked services">$</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Shetland" aria-label="Currently watching: Shetland" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Shetland" aria-label="Mark watched: Shetland" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Shetland" aria-label="Not interested: remove Shetland" onclick="ssDismiss(this)">&times;</button></span></div>
-            <p class="pick-meta">BBC One (UK) &middot; Ashley Jensen, Alison O'Donnell, Steven Robertson &middot; BBC says &ldquo;later this year&rdquo;, November expected, no US platform named (Country &amp; Town House). You have watched to series 10</p>
+            <div class="soon-top"><span class="soon-title">Shetland, series 11</span><span class="soon-date unconfirmed">UK now, US TBA</span><span class="avail-badge avail-pay" title="Not yet confirmed on any of your tracked services" aria-label="Not yet confirmed on any of your tracked services">$</span><span class="pick-actions"><button class="pick-watching" title="Currently watching: Shetland" aria-label="Currently watching: Shetland" onclick="ssWatching(this)">&#9654;</button><button class="pick-watched" title="Mark watched: Shetland" aria-label="Mark watched: Shetland" onclick="ssWatched(this)">&#10003;</button><button class="pick-dismiss" title="Not interested: remove Shetland" aria-label="Not interested: remove Shetland" onclick="ssDismiss(this)">&times;</button></span></div>
+            <p class="pick-meta">BBC One (UK) &middot; Ashley Jensen, Alison O'Donnell, Steven Robertson &middot; on BBC One since Nov 12, finale Dec 17. No US date yet, BritBox expected (Reelgood). You have watched to series 10</p>
           </div>
         </div>
         <div class="soon-row" data-title="Betrayal">
@@ -466,6 +503,12 @@ import { isReleased, serviceLabelFromBadgeTitle, newPickScoreLabel, staleLogMess
     if (note && pickRows.length) { note.style.display = visible === 0 ? 'block' : 'none'; }
     var soonNote = document.getElementById('ss-empty-note-soon');
     if (soonNote && soonRows.length) { soonNote.style.display = soonVisible === 0 ? 'block' : 'none'; }
+    var watchNote = document.getElementById('ss-empty-note-watching');
+    if (watchNote) {
+      var watchVisible = 0;
+      document.querySelectorAll('.watching-row').forEach(function (row) { if (row.style.display !== 'none') watchVisible++; });
+      watchNote.style.display = watchVisible === 0 ? 'block' : 'none';
+    }
   }
   function applyDismissed() {
     // Top Picks/Coming Soon: hide on "not interested", not on "finished"
@@ -487,9 +530,20 @@ import { isReleased, serviceLabelFromBadgeTitle, newPickScoreLabel, staleLogMess
     });
     updateEmptyNotes();
   }
+  // 2026-12-15 (Susan: Currently Watching "old and very broken with no
+  // images"): titles she finished whose × never reached the server. Their
+  // finished dismissals from August and September were saved on her Mac
+  // only (the EDIT_SECRET outage, see authedWrite), so /api/status still
+  // says "watching" for them. Every other device rebuilt those rows from
+  // the status store with no poster, as initials only. The watch log
+  // records each one as finished, so they never render here again.
+  var LOGGED_FINISHED = ['The Westies', 'Ted Lasso, season 4', 'The Hardacres, season 2', 'Grantchester, season 11'];
   function renderWatchingRow(title, meta, posterHTML) {
     var list = document.getElementById('watching-list');
     if (!list) return;
+    // A title marked finished (on this device or synced from another) must
+    // not come back as a row just because a status record still exists.
+    if (LOGGED_FINISHED.indexOf(title) !== -1 || isDismissedFor(title, ['finished'])) return;
     var existing = Array.prototype.slice.call(list.querySelectorAll('.watching-row')).some(function (r) { return r.dataset.title === title; });
     if (existing) return;
     var row = document.createElement('div');

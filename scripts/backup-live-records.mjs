@@ -61,6 +61,34 @@ async function fetchList(path, key) {
   return list;
 }
 
+// The × on a Currently Watching or In Theaters row records the title as
+// finished and deletes its status record. Those two sections are the ones
+// index.html's reasonForSection() maps to "finished".
+const FINISHED_SECTIONS = new Set(["Currently Watching", "In Theaters"]);
+
+/**
+ * Returns the titles that left the status store, if every one of them has a
+ * finished dismissal dated at or after its last status. Returns null when
+ * any missing status is not explained that way.
+ */
+export function explainedByFinish(previousStatuses, statuses, dismissed) {
+  const now = new Set(statuses.map((s) => s && s.title));
+  const gone = previousStatuses.filter((s) => s && s.title && !now.has(s.title));
+  if (!gone.length) return null;
+  for (const s of gone) {
+    const since = Date.parse(s.updatedAt || "") || 0;
+    const finished = dismissed.some(
+      (d) =>
+        d &&
+        d.title === s.title &&
+        FINISHED_SECTIONS.has(d.section) &&
+        (Date.parse(d.dismissedAt || "") || 0) >= since,
+    );
+    if (!finished) return null;
+  }
+  return gone.map((s) => s.title);
+}
+
 function abort(message) {
   console.error("Live-records backup ABORTED: " + message);
   console.error("\nNo file was written. The previous snapshot is untouched.");
@@ -90,7 +118,27 @@ async function main() {
   if (previous) {
     const wasS = (previous.statuses || []).length;
     const wasD = (previous.dismissed || []).length;
-    const shrank = statuses.length < wasS || dismissed.length < wasD;
+    let shrank = statuses.length < wasS || dismissed.length < wasD;
+    // 2026-12-15: the guard aborted every Monday from 2026-12-01 on
+    // ("statuses 23 -> 21"), so nothing was backed up for three weeks. The
+    // two missing statuses were Bake Off Collection 14 and Kill Jackie,
+    // which Susan had marked finished with the × on Currently Watching on
+    // 2026-12-02. That × deletes the status record by design (see ssDismiss
+    // in index.html), so a finished show ALWAYS shrinks the status store.
+    // A shrink like that is explained by the data itself: every missing
+    // status has a matching "finished" dismissal written at or after the
+    // status. Only that shape passes. A lost dismissal, or a status that
+    // vanished with no finished dismissal to explain it, still aborts.
+    const explained = shrank && dismissed.length >= wasD
+      ? explainedByFinish(previous.statuses || [], statuses, dismissed)
+      : null;
+    if (explained) {
+      console.log(
+        `  snapshot has fewer statuses than ${previous.fetchedAt || "the previous one"} (${wasS} -> ${statuses.length}), ` +
+          `all marked finished on the site: ${explained.join(", ")}. Writing.`,
+      );
+      shrank = false;
+    }
     if (shrank && !allowShrink) {
       abort(
         `the live stores are SMALLER than the last snapshot (${previous.fetchedAt || "unknown date"}): ` +

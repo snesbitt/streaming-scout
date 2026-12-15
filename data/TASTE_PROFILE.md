@@ -1,7 +1,32 @@
 # Taste Profile
 
 **Derived from:** STREAMING_LOG.md (auto-generated — do not hand-edit)
-**Last updated:** 2026-11-27 (Netflix and Prime Video sync summary added at the top. Previous: 2026-10-27, Prime Video sync summary. Previous update 2026-08-17: six stated interests recorded from Susan directly, held separately from the log-derived veins because none is anchored to a logged title yet; science fiction added to Patterns to Avoid at her request; five already-seen titles folded into the log the same day. Prior update 2026-08-16, Prime sync of Aug 7 to Aug 15)
+**Last updated:** 2026-12-15 (Netflix sync and Susan's 2026-12-07 finishes, summary added at the top. Previous: 2026-11-27 (Netflix and Prime Video sync summary added at the top. Previous: 2026-10-27, Prime Video sync summary. Previous update 2026-08-17: six stated interests recorded from Susan directly, held separately from the log-derived veins because none is anchored to a logged title yet; science fiction added to Patterns to Avoid at her request; five already-seen titles folded into the log the same day. Prior update 2026-08-16, Prime sync of Aug 7 to Aug 15)
+
+## 2026-12-15 sync: what the Netflix read and the 7 December finishes changed
+
+Netflix read for 2026-11-15 to 2026-12-11. Prime Video could not be read
+(Amazon's sites are blocked for Claude in Chrome), so this is half a picture.
+No vein changes rank.
+
+**Vein 10 (heist) and vein 3 (action thriller) get a push.** The Gentlemen
+season 2, all eight episodes in three days (2026-12-02 to 12-04), with the
+season 1 finale rewatched first. A complete, fast run is the strongest
+signal the log carries. Theo James and Ray Winstone join the actor list on
+that basis. 12 12 12 went into Top Picks on this signal.
+
+**Art and design is now log-anchored, not only stated.** Avedon watched
+twice in a month (2026-11-15 and 2026-12-11). That moves the stated
+art-and-design interest from "stated" to "stated and confirmed by viewing".
+Jean-Michel Basquiat went into Top Picks on this signal.
+
+**A cluster of finishes, by Susan's own word on 2026-12-07:** Bake Off
+Collection 14, Kill Jackie, Maigret S2, The Gold S2, MobLand S2, The Westies,
+Ted Lasso S4. British crime (vein 1) stays the deepest completed vein.
+
+**Belcanto abandoned** ("didn't grab me"). Negative for that title only.
+One abandoned Italian opera drama is not enough to mark down foreign-language
+drama or live performance, both stated interests.
 
 ## 2026-11-27 sync: what the Netflix and Prime Video catch-up changed
 
