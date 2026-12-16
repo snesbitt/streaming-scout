@@ -395,3 +395,7 @@ Docs audit after the 7 Dec changes. README's CI section now lists eight jobs (ad
 ## 2026-12-07: pages no longer describe the retired routines
 
 Susan deleted every older site routine on 2026-11-25. about.html's upkeep paragraph and guide.html's Scheduled tasks card now say: GitHub Actions on Mondays, one read-only daily review across the five sites, and everything else (artwork, resync, rebuild) on request. `scripts/check-content-drift.mjs` Check 4's task snapshot now holds only the daily brief, so a page that names Wednesday or Friday fails again. roadmap.html's weekly-upkeep phase is the roadmap pass's to update.
+
+## 2026-12-16: Currently Watching empty state, per-service stale note
+
+Susan saw an empty Currently Watching card and the stale-history note on the live site. Both came from main still being the 2026-12-07 build: the 2026-12-15 branch `fix/currently-watching-refresh` was pushed but never got a pull request, so it never deployed. That branch is now PR'd from `claude/project-thread-6f4t0i`, with one addition: `#stale-log` carries `data-service-synced` ("Prime Video=2026-11-27"), and `serviceGapMessages()` in `src/logic.mjs` shows a note for any service the last sync skipped once it is more than 7 days old. Without it, the Netflix-only sync of 2026-12-15 would have hidden the note while Prime Video stayed weeks behind. Drop the entry once a sync reads Prime again. There is no weekly resync any more (Susan deleted the site routines on 2026-11-25), so the note is the only signal that a sync is due.

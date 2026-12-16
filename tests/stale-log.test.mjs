@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { logAgeDays, staleLogMessage, LOG_STALE_AFTER_DAYS } from "../src/logic.mjs";
+import { logAgeDays, staleLogMessage, serviceGapMessages, LOG_STALE_AFTER_DAYS } from "../src/logic.mjs";
 
 let passed = 0;
 function test(name, fn) {
@@ -67,6 +67,16 @@ test("index.html's data-log-updated matches STREAMING_LOG.md's Last updated date
       `Last updated ${logDate[1]}. After a sync, set data-log-updated to ${logDate[1]} in index.html ` +
       "and commit both together, or the live site keeps the old date.",
   );
+});
+
+test("a service the last sync skipped gets its own note once it is over 7 days old", () => {
+  const today = new Date("2026-12-16T10:00:00");
+  assert.deepEqual(serviceGapMessages("Prime Video=2026-11-27", today), [
+    "Prime Video history last synced Nov 27, 2026, 19 days ago. Anything watched on Prime Video since is missing from picks and Currently Watching.",
+  ]);
+  assert.deepEqual(serviceGapMessages("Prime Video=2026-12-10", today), []);
+  assert.deepEqual(serviceGapMessages("", today), []);
+  assert.deepEqual(serviceGapMessages("Prime Video=bad; Hulu=2026-11-01", today).length, 1);
 });
 
 console.log(`\nstale-log: ${passed} passed`);
