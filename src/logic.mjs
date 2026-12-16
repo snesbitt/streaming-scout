@@ -85,3 +85,27 @@ export function staleLogMessage(dateStr, today = new Date()) {
   return `Watch history last synced ${MONTHS[m - 1]} ${d}, ${y}, ${age} days ago. ` +
     "Picks and Currently Watching may miss anything watched since.";
 }
+
+// 2026-12-16: a sync can read one service and not another (on 2026-12-15
+// Netflix was read but Prime Video was not, because Amazon's sites are
+// blocked for Claude in Chrome). The overall date then looks fresh while
+// one service is weeks behind. index.html carries the last read of each
+// lagging service in data-service-synced ("Prime Video=2026-11-27", several
+// joined by ";"), and this returns one sentence per service older than
+// LOG_STALE_AFTER_DAYS. Remove a service from the attribute once a sync
+// reads it again.
+export function serviceGapMessages(spec, today = new Date()) {
+  return String(spec || "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const [name, dateStr] = part.split("=").map((s) => (s || "").trim());
+      const age = logAgeDays(dateStr, today);
+      if (!name || age === null || age <= LOG_STALE_AFTER_DAYS) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return `${name} history last synced ${MONTHS[m - 1]} ${d}, ${y}, ${age} days ago. ` +
+        `Anything watched on ${name} since is missing from picks and Currently Watching.`;
+    })
+    .filter(Boolean);
+}
