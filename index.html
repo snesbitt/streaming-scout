@@ -79,6 +79,7 @@
             </div>
             <button type="button" class="row-dismiss" title="Watched: remove Club Kid" aria-label="Watched: remove Club Kid" onclick="ssDismiss(this)">&times;</button>
           </div>
+          <p id="ss-empty-note-theaters" class="pick-meta" style="display:none; padding:6px 2px 0;">No film on this list is still in cinemas. Ask Claude for a fresh In Theaters list.</p>
         </div>
         <div class="card">
           <h3 class="card-title">Currently Watching</h3>
@@ -503,6 +504,14 @@ import { isReleased, serviceLabelFromBadgeTitle, newPickScoreLabel, staleLogMess
     if (note && pickRows.length) { note.style.display = visible === 0 ? 'block' : 'none'; }
     var soonNote = document.getElementById('ss-empty-note-soon');
     if (soonNote && soonRows.length) { soonNote.style.display = soonVisible === 0 ? 'block' : 'none'; }
+    // In Theaters rows retire 8 weeks after opening, so the card can empty
+    // itself with no one touching it. Say so rather than show a blank card.
+    var theaterNote = document.getElementById('ss-empty-note-theaters');
+    if (theaterNote) {
+      var theaterVisible = 0;
+      document.querySelectorAll('.theater-row').forEach(function (row) { if (row.style.display !== 'none') theaterVisible++; });
+      theaterNote.style.display = theaterVisible === 0 ? 'block' : 'none';
+    }
     var watchNote = document.getElementById('ss-empty-note-watching');
     if (watchNote) {
       var watchVisible = 0;
