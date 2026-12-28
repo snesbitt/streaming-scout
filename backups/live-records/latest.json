@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-24T04:40:44.435Z",
+  "fetchedAt": "2026-12-28T01:40:04.591Z",
   "source": "https://streamingscout.org",
   "statuses": [
     {
@@ -115,13 +115,6 @@
       "updatedAt": "2026-08-17T22:23:10.109Z"
     },
     {
-      "title": "The Great British Bake Off, Collection 14",
-      "status": "watching",
-      "meta": "",
-      "section": "Coming Soon",
-      "updatedAt": "2026-10-14T14:57:03.537Z"
-    },
-    {
       "title": "Animals",
       "status": "watched",
       "meta": "",
@@ -134,13 +127,6 @@
       "meta": "New",
       "section": "Top Picks",
       "updatedAt": "2026-10-16T14:00:44.637Z"
-    },
-    {
-      "title": "Kill Jackie",
-      "status": "watching",
-      "meta": "85%",
-      "section": "Coming Soon",
-      "updatedAt": "2026-10-17T19:43:35.793Z"
     },
     {
       "title": "Slow Horses, season 6",
@@ -394,6 +380,36 @@
       "title": "Dangerous Liaisons",
       "section": "Top Picks",
       "dismissedAt": "2026-11-23T03:13:45.865Z"
+    },
+    {
+      "title": "The Great British Bake Off, Collection 14",
+      "section": "Currently Watching",
+      "dismissedAt": "2026-12-02T20:55:36.195Z"
+    },
+    {
+      "title": "Kill Jackie",
+      "section": "Currently Watching",
+      "dismissedAt": "2026-12-02T20:55:40.253Z"
+    },
+    {
+      "title": "Marble Hall Murders",
+      "section": "Currently Watching",
+      "dismissedAt": "2026-12-02T20:55:43.203Z"
+    },
+    {
+      "title": "Ripley",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-02T20:56:12.157Z"
+    },
+    {
+      "title": "Presumed Innocent",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-02T20:56:19.892Z"
+    },
+    {
+      "title": "Chef's Table, Volume 7",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-02T20:56:26.568Z"
     }
   ]
 }
