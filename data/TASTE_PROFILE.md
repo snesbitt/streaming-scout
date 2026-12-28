@@ -3,6 +3,21 @@
 **Derived from:** STREAMING_LOG.md (auto-generated — do not hand-edit)
 **Last updated:** 2026-12-28 (Netflix sync to 2026-12-28 and Dune: Part Three in Susan's own word, summary added at the top. Previous: 2026-12-15 (Netflix sync and Susan's 2026-12-07 finishes, summary added at the top. Previous: 2026-11-27 (Netflix and Prime Video sync summary added at the top. Previous: 2026-10-27, Prime Video sync summary. Previous update 2026-08-17: six stated interests recorded from Susan directly, held separately from the log-derived veins because none is anchored to a logged title yet; science fiction added to Patterns to Avoid at her request; five already-seen titles folded into the log the same day. Prior update 2026-08-16, Prime sync of Aug 7 to Aug 15)
 
+## 2026-12-28, later: The Knick, loved
+
+Susan, directly: "we just binged seasons 1 and 2 of The Knick and loved it."
+A binge of all 20 episodes plus her own "loved" is the strongest positive
+signal in the log this year. It is period drama, so it feeds vein 8, but it
+is the hard American end of that vein, not the cozy British end: surgical
+detail, addiction, a director (Steven Soderbergh) who shoots and cuts every
+episode. Treat it as a reason to try prestige period drama with an auteur
+behind it, and Clive Owen, André Holland and Soderbergh as actor and
+director affinities. It does not lift the cozy British cluster, which
+already crowds Top Picks.
+
+She is also watching The Further Mis-Adventures of Cliff Booth (Fincher,
+Tarantino script) on Netflix. In progress, so no verdict yet.
+
 ## 2026-12-28 sync: Dune, Eye in the Sky, Letterman
 
 Netflix read for 2026-12-11 to 2026-12-28. Prime Video could not be read
