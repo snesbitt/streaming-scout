@@ -1,7 +1,27 @@
 # Taste Profile
 
 **Derived from:** STREAMING_LOG.md (auto-generated — do not hand-edit)
-**Last updated:** 2026-12-15 (Netflix sync and Susan's 2026-12-07 finishes, summary added at the top. Previous: 2026-11-27 (Netflix and Prime Video sync summary added at the top. Previous: 2026-10-27, Prime Video sync summary. Previous update 2026-08-17: six stated interests recorded from Susan directly, held separately from the log-derived veins because none is anchored to a logged title yet; science fiction added to Patterns to Avoid at her request; five already-seen titles folded into the log the same day. Prior update 2026-08-16, Prime sync of Aug 7 to Aug 15)
+**Last updated:** 2026-12-28 (Netflix sync to 2026-12-28 and Dune: Part Three in Susan's own word, summary added at the top. Previous: 2026-12-15 (Netflix sync and Susan's 2026-12-07 finishes, summary added at the top. Previous: 2026-11-27 (Netflix and Prime Video sync summary added at the top. Previous: 2026-10-27, Prime Video sync summary. Previous update 2026-08-17: six stated interests recorded from Susan directly, held separately from the log-derived veins because none is anchored to a logged title yet; science fiction added to Patterns to Avoid at her request; five already-seen titles folded into the log the same day. Prior update 2026-08-16, Prime sync of Aug 7 to Aug 15)
+
+## 2026-12-28 sync: Dune, Eye in the Sky, Letterman
+
+Netflix read for 2026-12-11 to 2026-12-28. Prime Video could not be read
+(Chrome reached Amazon's sign-in page), so Prime since 2026-11-27 is still
+missing. No vein changes rank.
+
+**Science fiction stays on Patterns to Avoid, now with a real data point.**
+Susan, 2026-12-27: "i saw dune 3 the other day and hated it." Her August
+call was a stated preference; this is a watched-and-disliked title at full
+blockbuster scale. Do not recommend science fiction, including prestige or
+event sci-fi, without being asked.
+
+**Vein 2 (spy and military thriller) gets a small push.** Eye in the Sky,
+2026-12-22: a drone-strike thriller with Helen Mirren, who also leads
+MobLand, two seasons of which are in the log.
+
+**Long-form interview is a new, light signal.** Four Letterman season 7
+episodes in one sitting on 2026-12-16 (Alex Honnold, Jimmy Kimmel, Julia
+Roberts, Matt Damon). One sitting is not a vein; note it, don't build on it.
 
 ## 2026-12-15 sync: what the Netflix read and the 7 December finishes changed
 
