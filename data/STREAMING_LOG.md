@@ -1,6 +1,6 @@
 # Streaming Log
 
-**Last updated:** 2026-11-27 (Netflix and Prime Video incremental sync, read from the signed-in accounts in Chrome. Netflix covers 2026-07-14 to 2026-11-15, the first Netflix read since the July backfill; Prime Video covers 2026-11-03 to 2026-11-27. Previous: 2026-11-02 (Prime Video incremental sync covering 2026-10-28 to 2026-11-02: The Gold season 2 added, MobLand season 2 extended to 2026-10-30; Netflix signed out so not read. Previous: 2026-10-27 (Prime Video incremental sync covering 2026-08-17 to 2026-10-27; Netflix signed out so not read. Previous update 2026-08-17: five Apple TV+ and film titles reported directly by Susan: Shrinking, Friends and Neighbors, Criminal Record, The Morning Show, the Bourne films. Apple TV+ watch-history sync is still blocked, so these are her word, which is the only route available for that service. Earlier the same day: five Top Picks marked already-seen. Later the same day: Tehran and The Greatest Night in Pop, both marked watched on-site, added after the status-drift check caught them still sitting in Top Picks. Abstract: The Art of Design was also marked watched but needed no new entry, it was already in the log from 2017 to 2019, which is the actual bug: it should never have been recommended)))
+**Last updated:** 2026-12-15 (Netflix sync read from the signed-in account in Chrome, covering 2026-11-15 to 2026-12-11. Prime Video NOT read: Amazon's sites are blocked for Claude in Chrome, so Prime viewing since 2026-11-27 is missing until Susan exports or reads it. Also folds in Susan's own word of 2026-12-07 on what she finished. Previous: 2026-11-27 (Netflix and Prime Video incremental sync, read from the signed-in accounts in Chrome. Netflix covers 2026-07-14 to 2026-11-15, the first Netflix read since the July backfill; Prime Video covers 2026-11-03 to 2026-11-27. Previous: 2026-11-02 (Prime Video incremental sync covering 2026-10-28 to 2026-11-02: The Gold season 2 added, MobLand season 2 extended to 2026-10-30; Netflix signed out so not read. Previous: 2026-10-27 (Prime Video incremental sync covering 2026-08-17 to 2026-10-27; Netflix signed out so not read. Previous update 2026-08-17: five Apple TV+ and film titles reported directly by Susan: Shrinking, Friends and Neighbors, Criminal Record, The Morning Show, the Bourne films. Apple TV+ watch-history sync is still blocked, so these are her word, which is the only route available for that service. Earlier the same day: five Top Picks marked already-seen. Later the same day: Tehran and The Greatest Night in Pop, both marked watched on-site, added after the status-drift check caught them still sitting in Top Picks. Abstract: The Art of Design was also marked watched but needed no new entry, it was already in the log from 2017 to 2019, which is the actual bug: it should never have been recommended)))
 
 
 ## 2026-07-25 — full-history backfill note
@@ -62,6 +62,22 @@ No new Netflix activity since the backfill (viewing activity ends 7/14/26, all l
 
 
 ## 2026
+
+- **The Gentlemen (Season 2)** · Netflix (all eight episodes, Netflix viewing activity 2026-12-02 to 2026-12-04; synced 2026-12-15) · finished. Crime caper, Guy Ritchie world (Theo James, Kaya Scodelario, Ray Winstone, Giancarlo Esposito). Season 1 logged 2024
+- **Avedon** · Netflix (Netflix viewing activity 2026-12-11; first logged 2026-11-15; synced 2026-12-15) · watched again. Second viewing in a month: a strong art-and-design signal
+- **The Good Liar** · Netflix (Netflix viewing activity 2026-12-02; synced 2026-12-15) · watched. Con-artist thriller film (Helen Mirren, Ian McKellen; cast from general knowledge, not the history page)
+- **The Gentlemen (Season 1)** · Netflix (finale only, Netflix viewing activity 2026-12-02; synced 2026-12-15) · watched again, a lead-in to season 2
+- **The Great British Bake Off, Collection 14** · Netflix (Susan's word, 2026-12-07; also marked finished on the site 2026-12-02) · finished
+- **Kill Jackie (Season 1)** · Prime Video (Susan's word, 2026-12-07; also marked finished on the site 2026-12-02) · finished
+- **Maigret (Season 2)** · Prime Video (Susan's word, 2026-12-07) · finished
+- **MobLand (Season 2)** · Prime Video / Paramount+ (Susan's word, 2026-12-07) · finished
+- **The Gold (Season 2)** · Prime Video (Susan's word, 2026-12-07) · finished
+- **The Westies** · MGM+ (Susan's word, 2026-12-07) · finished
+- **Ted Lasso (Season 4)** · Apple TV+ (Susan's word, 2026-12-07) · finished
+- **The Hardacres (Season 2)** · BritBox (marked finished with the × on Currently Watching, saved on Susan's Mac; the server never got it; logged 2026-12-15) · finished
+- **Grantchester (Season 11)** · Prime Video / PBS Masterpiece (marked finished with the × on Currently Watching, saved on Susan's Mac; logged 2026-12-15) · finished
+- **Belcanto (Season 1)** · Prime Video (Susan's word, 2026-12-07: "didn't grab me") · abandoned. A negative signal for this title, not for opera or Italian drama as a whole
+- Netflix sync note 2026-12-15: nothing new on Netflix between 2026-11-15 and 2026-12-02. Earlier in-progress entries below for these titles stay as the record of when she watched them.
 
 - **Kill Jackie (Season 1)** · Prime Video (Prime watch history 2026-11-23, 2026-11-24 and 2026-11-27; synced 2026-11-27) · in progress. Revenge thriller with dark comedy, from the Killing Eve team (Catherine Zeta-Jones, Sidse Babett Knudsen, Ron Perlman). History row reads only "Season 1"; title read from the row's own detail page
 - **Maigret (Season 2), MobLand (Season 2), The Gold (Season 2)** · Prime Video, further viewing (synced 2026-11-27): Maigret to 2026-11-24 (two more viewing days), MobLand to 2026-11-24 (two more), The Gold to 2026-11-23 (four more, from 2026-11-03). All still in progress

@@ -1,18 +1,18 @@
 {
   "note": "Refreshed by scripts/check-data-integrity.mjs --update. Records how big each data file was when it was last known good, so a later truncation is caught. Shrinking a file on purpose is fine; refresh this in the same commit so the drop is reviewable.",
-  "updatedAt": "2026-08-21",
+  "updatedAt": "2026-12-15",
   "files": {
     "data/STREAMING_LOG.md": {
-      "bytes": 68457,
-      "lines": 1076,
-      "entries": 958,
+      "bytes": 83856,
+      "lines": 1165,
+      "entries": 1038,
       "headings": 20
     },
     "data/TASTE_PROFILE.md": {
-      "bytes": 31496,
-      "lines": 512,
+      "bytes": 36505,
+      "lines": 596,
       "entries": 57,
-      "headings": 12
+      "headings": 15
     },
     "data/STREAMING_PROFILE.md": {
       "bytes": 16236,
@@ -21,10 +21,10 @@
       "headings": 12
     },
     "data/EXCLUDED_TITLES.md": {
-      "bytes": 5225,
-      "lines": 81,
-      "entries": 29,
-      "headings": 4
+      "bytes": 7315,
+      "lines": 112,
+      "entries": 52,
+      "headings": 5
     }
   }
 }

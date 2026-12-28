@@ -102,3 +102,10 @@ Currently Watching mean finished, not disliked.
 - **Club Kid** — In Theaters — dismissed on-site 2026-11-23 (auto-synced by CI)
 - **Black Doves, season 2** — Currently Watching — dismissed on-site 2026-11-23 (auto-synced by CI)
 - **Dangerous Liaisons** — Top Picks — dismissed on-site 2026-11-23 (auto-synced by CI)
+
+- **The Great British Bake Off, Collection 14** — Currently Watching — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **Kill Jackie** — Currently Watching — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **Marble Hall Murders** — Currently Watching — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **Ripley** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **Presumed Innocent** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **Chef's Table, Volume 7** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)

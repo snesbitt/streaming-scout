@@ -296,6 +296,62 @@ await check("--allow-shrink lets an intended removal through", async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
+// 2026-12-15: the real failure that stopped the backup for three weeks.
+// Marking a show finished deletes its status, so the store shrinks.
+const fin = (t, at) => ({ title: t, section: "Currently Watching", dismissedAt: at });
+
+await check("a status removed by a finished dismissal is written without --allow-shrink", async () => {
+  const dir = backupSandbox();
+  state.statuses = [entry("Annika"), entry("Kill Jackie")];
+  state.dismissed = [dis("Kleo")];
+  await run(BACKUP, dir, [BASE]);
+  state.statuses = [entry("Annika")];
+  state.dismissed = [dis("Kleo"), fin("Kill Jackie", "2026-12-02T00:00:00.000Z")];
+  const r = await run(BACKUP, dir, [BASE]);
+  assert.equal(r.code, 0, r.output);
+  assert.match(r.output, /all marked finished on the site: Kill Jackie/);
+  const latest = JSON.parse(readFileSync(join(dir, "backups/live-records/latest.json"), "utf8"));
+  assert.equal(latest.statuses.length, 1);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+await check("STILL refuses when a missing status has no finished dismissal", async () => {
+  const dir = backupSandbox();
+  state.statuses = [entry("Annika"), entry("Kill Jackie"), entry("Lupin")];
+  state.dismissed = [dis("Kleo")];
+  await run(BACKUP, dir, [BASE]);
+  const good = readFileSync(join(dir, "backups/live-records/latest.json"), "utf8");
+  state.statuses = [entry("Annika")];
+  state.dismissed = [dis("Kleo"), fin("Kill Jackie", "2026-12-02T00:00:00.000Z")];
+  const r = await run(BACKUP, dir, [BASE]);
+  assert.equal(r.code, 1, "Lupin vanished with nothing to explain it");
+  assert.equal(readFileSync(join(dir, "backups/live-records/latest.json"), "utf8"), good);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+await check("STILL refuses when the finished dismissal is older than the status", async () => {
+  const dir = backupSandbox();
+  state.statuses = [entry("Annika"), entry("Kill Jackie")];
+  state.dismissed = [fin("Kill Jackie", "2026-01-01T00:00:00.000Z")];
+  await run(BACKUP, dir, [BASE]);
+  state.statuses = [entry("Annika")];
+  const r = await run(BACKUP, dir, [BASE]);
+  assert.equal(r.code, 1, "an old dismissal cannot explain a newer status going missing");
+  rmSync(dir, { recursive: true, force: true });
+});
+
+await check("STILL refuses when dismissals shrink, whatever the statuses do", async () => {
+  const dir = backupSandbox();
+  state.statuses = [entry("Annika"), entry("Kill Jackie")];
+  state.dismissed = [dis("Kleo"), dis("Prey")];
+  await run(BACKUP, dir, [BASE]);
+  state.statuses = [entry("Annika")];
+  state.dismissed = [fin("Kill Jackie", "2026-12-02T00:00:00.000Z")];
+  const r = await run(BACKUP, dir, [BASE]);
+  assert.equal(r.code, 1);
+  rmSync(dir, { recursive: true, force: true });
+});
+
 await check("a 500 from the site aborts and writes nothing", async () => {
   const dir = backupSandbox();
   state.statuses = [entry("Annika")];
