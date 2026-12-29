@@ -354,8 +354,15 @@ function sentences(text) {
   // here. (2026-08-21 snapshot, for history: staleness report "30 13 * * 1",
   // artwork sweep "7 17 * * 3", five-site review "0 13 * * 5", freshness
   // sweep "0 11 * * *", audit "0 6 1 * *".)
+  //
+  // Re-verified 2026-12-29 with list_triggers: Susan asked on 2026-12-27 for
+  // dated content to be refreshed weekly without prompting, so a Monday
+  // content refresh (In Theaters, Top Picks, Coming Soon, on a branch she
+  // merges) joined the daily brief. The Sunday "weekly roadmap pick" is
+  // read-only and changes nothing here, so it is not listed.
   const SCHEDULED_TASKS = [
     { name: "Daily sites executive brief (read-only)", cron: "27 10 * * *" },
+    { name: "Weekly site content refresh (branch only)", cron: "43 10 * * 1" },
   ];
 
   // Day-of-week field only. "*" means "every day", which is a daily job and

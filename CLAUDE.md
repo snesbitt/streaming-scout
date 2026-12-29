@@ -45,7 +45,10 @@ Claude app, as the `streaming-scout` Cowork skill bundle (`streaming-setup`,
   affinity bonus, the taste profile) is not in this repo in any form —
   not as a script, not as a data file. It runs inside the Cowork skill
   bundle when Susan asks for a rebuild (the Monday scheduled task was
-  retired 2026-11-25).
+  retired 2026-11-25). Since 2026-12-28 a Monday "weekly site content
+  refresh" Claude task updates In Theaters, Top Picks and Coming Soon on a
+  branch for Susan to merge; it never merges or deploys, and a watch-history
+  resync still needs her browser.
 - **`data/STREAMING_LOG.md`, `data/TASTE_PROFILE.md`, `data/STREAMING_PROFILE.md`,
   `data/EXCLUDED_TITLES.md`** — these ARE in this repo (see "Where the
   persistent data actually lives" below). Top Picks and Coming Soon in
