@@ -3,16 +3,20 @@
     "backup": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-28T01:40:45.546Z",
-      "trigger": "workflow_dispatch",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "backup",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "pass"
@@ -32,18 +36,22 @@
       ]
     },
     "deploy-fresh": {
-      "result": "fail",
-      "reason": "Deploy freshness check FAILED for https://streamingscout.org",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "result": "pass",
+      "reason": "",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-22T02:00:50.185Z",
-      "trigger": "workflow_dispatch",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "deploy-fresh",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "fail"
@@ -63,18 +71,22 @@
       ]
     },
     "dismiss-drift": {
-      "result": "pass",
-      "reason": "",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "result": "fail",
+      "reason": "Dismiss drift check: appended 5 missing title(s) to data/EXCLUDED_TITLES.md:",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
       "last_pass_at": "2026-12-28T01:40:45.546Z",
-      "trigger": "workflow_dispatch",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "dismiss-drift",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "fail"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "pass"
@@ -96,16 +108,20 @@
     "smoke": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-28T01:40:45.546Z",
-      "trigger": "workflow_dispatch",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "smoke",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "pass"
@@ -127,16 +143,20 @@
     "status-drift": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-28T01:40:45.546Z",
-      "trigger": "workflow_dispatch",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "status-drift",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "pass"
@@ -158,16 +178,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-29T01:30:38.168Z",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-29T01:30:38.168Z",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
       "commit": "98098da",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52425568644",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-29T01:30:38.168Z",
           "result": "pass"
@@ -219,26 +243,26 @@
         {
           "at": "2026-12-07T16:54:03.242Z",
           "result": "pass"
-        },
-        {
-          "at": "2026-12-07T16:53:21.864Z",
-          "result": "pass"
         }
       ]
     },
     "watched-drift": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-28T01:40:45.546Z",
+      "checked_at": "2026-12-29T02:51:56.936Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-28T01:40:45.546Z",
-      "trigger": "workflow_dispatch",
+      "last_pass_at": "2026-12-29T02:51:56.936Z",
+      "trigger": "schedule",
       "workflow": "Tests",
       "job": "watched-drift",
-      "commit": "ca46775",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52203753344",
+      "commit": "98098da",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52436230909",
       "history": [
+        {
+          "at": "2026-12-29T02:51:56.936Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-28T01:40:45.546Z",
           "result": "pass"
@@ -261,5 +285,5 @@
   "schema": 1,
   "repo": "snesbitt/streaming-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-29T01:30:38.168Z"
+  "updated_at": "2026-12-29T02:51:56.936Z"
 }
