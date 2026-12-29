@@ -1168,3 +1168,6 @@ for anything.
 
 - **The Diplomat, season 4** · Netflix (cleared via the on-site tick button, 2026-11-09, auto-synced by CI) · already seen, watch date unknown
 - **American Hostage** · MGM+ (cleared via the on-site tick button, 2026-11-23, auto-synced by CI) · already seen, watch date unknown
+
+- **12 12 12** · Apple TV+ (cleared via the on-site tick button, 2026-12-28, auto-synced by CI) · already seen, watch date unknown
+- **East of Eden** · Netflix (cleared via the on-site tick button, 2026-12-28, auto-synced by CI) · already seen, watch date unknown
