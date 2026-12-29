@@ -36,7 +36,7 @@
     <h1 class="sr-only">Streaming Scout: what to watch next, ranked against your own history</h1>
 
     <!-- data-log-updated is the date on data/STREAMING_LOG.md's "Last updated" line. Change both together when you sync; tests/stale-log.test.mjs fails until they match. -->
-    <p class="stale-log" id="stale-log" data-log-updated="2026-12-28" role="status" hidden></p>
+    <p class="stale-log" id="stale-log" data-log-updated="2026-12-29" role="status" hidden></p>
 
     <section class="block" id="right-now">
       <h2 class="section-title">Right Now</h2>
@@ -90,6 +90,22 @@
               <div class="poster-wrap"><div class="poster-mono">CB</div><img decoding="async" width="259" height="384" src="https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg" alt="The Further Mis-Adventures of Cliff Booth poster" onerror="this.remove()"></div>
               <div class="watching-info"><span><span class="watching-title">The Further Mis-Adventures of Cliff Booth</span><span class="watching-meta">Film &middot; David Fincher &middot; in progress</span></span><span class="watching-badge">Netflix</span></div>
               <button type="button" class="row-dismiss" title="Watched: remove The Further Mis-Adventures of Cliff Booth" aria-label="Watched: remove The Further Mis-Adventures of Cliff Booth" onclick="ssDismiss(this)">&times;</button>
+            </div>
+          <!-- 2026-12-29: Susan, directly: watching Happy Valley, Casino Royale and Unaccustomed Earth now. -->
+            <div class="watching-row" data-title="Happy Valley">
+              <div class="poster-wrap"><div class="poster-mono">HV</div><img decoding="async" width="500" height="750" src="https://image.tmdb.org/t/p/w500/xZK5iQSrn2mouZEk2PwyLPCwa4u.jpg" alt="Happy Valley poster" onerror="this.remove()"></div>
+              <div class="watching-info"><span><span class="watching-title">Happy Valley</span><span class="watching-meta">Series &middot; Sally Wainwright, Sarah Lancashire &middot; in progress</span></span><span class="watching-badge">BritBox</span></div>
+              <button type="button" class="row-dismiss" title="Watched: remove Happy Valley" aria-label="Watched: remove Happy Valley" onclick="ssDismiss(this)">&times;</button>
+            </div>
+            <div class="watching-row" data-title="Casino Royale">
+              <div class="poster-wrap"><div class="poster-mono">CR</div><img decoding="async" width="500" height="750" src="https://image.tmdb.org/t/p/w500/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg" alt="Casino Royale poster" onerror="this.remove()"></div>
+              <div class="watching-info"><span><span class="watching-title">Casino Royale</span><span class="watching-meta">Film &middot; Daniel Craig&#39;s first Bond &middot; in progress</span></span><span class="watching-badge">Prime Video</span></div>
+              <button type="button" class="row-dismiss" title="Watched: remove Casino Royale" aria-label="Watched: remove Casino Royale" onclick="ssDismiss(this)">&times;</button>
+            </div>
+            <div class="watching-row" data-title="Unaccustomed Earth">
+              <div class="poster-wrap"><div class="poster-mono">UE</div><img decoding="async" width="500" height="750" src="https://image.tmdb.org/t/p/w500/6npyGBajqD3Cd24K1Cc82QNpgYY.jpg" alt="Unaccustomed Earth poster" onerror="this.remove()"></div>
+              <div class="watching-info"><span><span class="watching-title">Unaccustomed Earth</span><span class="watching-meta">Series &middot; Jhumpa Lahiri adaptation, 8 episodes &middot; in progress</span></span><span class="watching-badge">Netflix</span></div>
+              <button type="button" class="row-dismiss" title="Watched: remove Unaccustomed Earth" aria-label="Watched: remove Unaccustomed Earth" onclick="ssDismiss(this)">&times;</button>
             </div>
           </div>
           <p id="ss-empty-note-watching" class="pick-meta" style="display:none; padding:6px 2px 0;">Nothing in progress right now. Press &#9654; on any pick to add it here.</p>
