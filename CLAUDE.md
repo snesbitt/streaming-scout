@@ -144,12 +144,14 @@ boundary between the two.
 - `manifest.json`, `netlify.toml`, icon/PNG assets — static PWA/deploy
   config, nothing dynamic.
 - `tests/` and `scripts/` — what `npm test` runs (see `package.json` for the
-  exact chain): eight suites in `tests/` (logic, blobs-concurrency,
+  exact chain): nine suites in `tests/` (logic, blobs-concurrency,
   request-contract, write-auth, backup-guards, dismiss-drift, watched-drift,
-  watching-rows) and eleven offline checks in `scripts/` (data-integrity,
-  poster-coverage, picks-against-log, rows-against-exclusions,
-  watching-rows, pick-diversity, content-drift,
-  tap-targets, pick-meta-length, no-em-dash, no-hardcoded-counts). Assertion
+  watching-rows, stale-log), the check-recorder tests
+  (`scripts/test-record-check.mjs`) and twelve offline checks in `scripts/`
+  (data-integrity, poster-coverage, picks-against-log,
+  rows-against-exclusions, watching-rows, row-shape, pick-diversity,
+  content-drift, tap-targets, pick-meta-length, no-em-dash,
+  no-hardcoded-counts). Assertion
   counts are not stated here on purpose: they drifted before. **Still not
   covered:** whether a poster URL resolves, whether a rendered tap target is
   44px, and whether the page looks right. Those need a browser. `npm test`
@@ -395,3 +397,8 @@ Docs audit after the 7 Dec changes. README's CI section now lists eight jobs (ad
 ## 2026-12-07: pages no longer describe the retired routines
 
 Susan deleted every older site routine on 2026-11-25. about.html's upkeep paragraph and guide.html's Scheduled tasks card now say: GitHub Actions on Mondays, one read-only daily review across the five sites, and everything else (artwork, resync, rebuild) on request. `scripts/check-content-drift.mjs` Check 4's task snapshot now holds only the daily brief, so a page that names Wednesday or Friday fails again. roadmap.html's weekly-upkeep phase is the roadmap pass's to update.
+
+## 2026-12-29: a mis-indented row stopped the dismiss-drift job
+
+The 29 Dec weekly run found five live dismissals missing from `data/EXCLUDED_TITLES.md` (KISS: End of the Road, Ludwig Christmas special, Beyond Society, A Couple of Lies, and The Further Mis-Adventures of Cliff Booth as finished) but failed before opening its PR: `removeRows` found A Couple of Lies opening at 16 spaces with no `</div>` at that indent. Three more Coming Soon rows (Dept. Q 2, Reacher 5, Shetland 11) had the same drift, most likely from hand-pasted rows. Fixed the four indents, added `misshapenRows()` to `scripts/lib/rows.mjs` and `scripts/check-row-shape.mjs` to `npm test`, so a bad indent now fails on the commit that writes it. The four Top Picks dismissals were recorded by hand from the 29 Dec live snapshot (PR #38). Cliff Booth was left to the parallel Currently Watching branch; if that branch does not record it, the next weekly run will.
+

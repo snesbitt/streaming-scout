@@ -77,7 +77,7 @@ imports from this module rather than duplicating the logic, so the tested
 code and the live code are the same code, not two copies that can drift
 apart.
 
-Run `npm test`: twenty-one steps in all. 15 logic assertions
+Run `npm test`: twenty-two steps in all. 15 logic assertions
 (`tests/logic.test.mjs`, no network, no DOM), 27 concurrency assertion
 groups covering both Netlify Functions
 (`tests/blobs-concurrency.test.mjs`, added 2026-08-17, runs the real
@@ -104,7 +104,7 @@ line in `data/STREAMING_LOG.md`), and the check-recorder tests
 (`scripts/test-record-check.mjs`, added 2026-12-07, which also fail if a
 scheduled job opens a GitHub issue again). Two more suites cover the Functions' requests and edit-key
 writes (`tests/request-contract.test.mjs` and `tests/write-auth.test.mjs`).
-Then eleven offline static checks, added over time: content drift
+Then twelve offline static checks, added over time: content drift
 (`scripts/check-content-drift.mjs`, About page's tracked-service count vs.
 `data/STREAMING_PROFILE.md`), a tap-target regression guard
 (`scripts/check-tap-targets.mjs`, added 2026-08-16, confirms the
@@ -142,7 +142,12 @@ an em-dash check
 (`scripts/check-no-em-dash.mjs`, in character and entity form, across the
 public pages and the stylesheet), and a hardcoded-count check
 (`scripts/check-no-hardcoded-counts.mjs`, which fails the build if a public
-page states a raw "N titles" figure that will be stale within the week).
+page states a raw "N titles" figure that will be stale within the week),
+and a row-shape check (`scripts/check-row-shape.mjs`, added 2026-12-29,
+fails the build when a title row's closing `</div>` is not at its own
+indent, the shape `scripts/lib/rows.mjs` needs to remove a row; four
+mis-indented Coming Soon rows stopped the weekly dismiss-drift job on
+2026-12-29 before it could open its PR).
 `npm run smoke` and `npm run check:live-drift` are separate, live-network
 checks against the real deployed site. See "GitHub Actions / CI" below for
 where those actually run.
@@ -152,7 +157,7 @@ where those actually run.
 `.github/workflows/test.yml` runs eight jobs:
 
 - **`test`**: on every push and pull request, plus a weekly cron.
-  `npm ci && npm test`, all twenty-one offline steps above. This is the only
+  `npm ci && npm test`, all twenty-two offline steps above. This is the only
   job that runs on push/PR. The five below are schedule/
   `workflow_dispatch`-only so they never race Netlify's deploy (see the
   workflow file's own comments for why that matters, confirmed the hard
