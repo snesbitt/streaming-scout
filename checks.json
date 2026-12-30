@@ -178,16 +178,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-29T23:43:11.122Z",
+      "checked_at": "2026-12-30T00:24:56.494Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-29T23:43:11.122Z",
+      "last_pass_at": "2026-12-30T00:24:56.494Z",
       "trigger": "push",
       "workflow": "Tests",
       "job": "test",
-      "commit": "0a577d4",
-      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52639086070",
+      "commit": "904df22",
+      "run_url": "https://github.com/snesbitt/streaming-scout/actions/runs/52645422043",
       "history": [
+        {
+          "at": "2026-12-30T00:24:56.494Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-29T23:43:11.122Z",
           "result": "pass"
@@ -239,10 +243,6 @@
         {
           "at": "2026-12-08T06:42:26.392Z",
           "result": "pass"
-        },
-        {
-          "at": "2026-12-08T05:58:50.576Z",
-          "result": "pass"
         }
       ]
     },
@@ -285,5 +285,5 @@
   "schema": 1,
   "repo": "snesbitt/streaming-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-29T23:43:11.122Z"
+  "updated_at": "2026-12-30T00:24:56.494Z"
 }
