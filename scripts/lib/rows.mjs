@@ -29,10 +29,34 @@
  * a note about a row that no longer exists, and the next reader would attach
  * it to whatever row moved up into its place.
  */
+export const ROW_OPEN = /^(\s*)<div class="(watching-row|pick-row|soon-row|theater-row)"[^>]*data-title="([^"]+)"/;
+
+/**
+ * Every row in `html` whose closing tag removeRows could not find, or finds
+ * only past the next row's opening tag. An empty list means every row can be
+ * removed safely. Used by scripts/check-row-shape.mjs so a mis-indented row
+ * fails `npm test` on the day it is written, not the weekly job weeks later.
+ */
+export function misshapenRows(html) {
+  const lines = html.split("\n");
+  const opens = [];
+  lines.forEach((line, i) => {
+    const m = ROW_OPEN.exec(line);
+    if (m) opens.push({ i, indent: m[1], title: m[3] });
+  });
+  const bad = [];
+  opens.forEach((o, k) => {
+    const close = lines.indexOf(`${o.indent}</div>`, o.i + 1);
+    const nextOpen = k + 1 < opens.length ? opens[k + 1].i : lines.length;
+    if (close === -1 || close > nextOpen) bad.push({ line: o.i + 1, title: o.title, indent: o.indent.length });
+  });
+  return bad;
+}
+
 export function removeRows(html, shouldRemove) {
   const lines = html.split("\n");
   const removed = [];
-  const OPEN = /^(\s*)<div class="(watching-row|pick-row|soon-row|theater-row)"[^>]*data-title="([^"]+)"/;
+  const OPEN = ROW_OPEN;
 
   // Back to front so earlier indices stay valid as lines are spliced out.
   for (let i = lines.length - 1; i >= 0; i -= 1) {

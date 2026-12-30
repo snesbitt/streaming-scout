@@ -109,3 +109,7 @@ Currently Watching mean finished, not disliked.
 - **Ripley** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)
 - **Presumed Innocent** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)
 - **Chef's Table, Volume 7** — Top Picks — dismissed on-site 2026-12-02 (auto-synced by CI)
+- **KISS: End of the Road** — Top Picks — dismissed on-site 2026-12-28 (synced 2026-12-29 from the live snapshot, the CI job having stopped)
+- **Ludwig, Christmas special** — Top Picks — dismissed on-site 2026-12-28 (synced 2026-12-29 from the live snapshot, the CI job having stopped)
+- **Beyond Society** — Top Picks — dismissed on-site 2026-12-28 (synced 2026-12-29 from the live snapshot, the CI job having stopped)
+- **A Couple of Lies** — Top Picks — dismissed on-site 2026-12-28 (synced 2026-12-29 from the live snapshot, the CI job having stopped)
