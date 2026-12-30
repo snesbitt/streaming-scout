@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T01:40:04.591Z",
+  "fetchedAt": "2026-12-29T02:51:22.913Z",
   "source": "https://streamingscout.org",
   "statuses": [
     {
@@ -148,6 +148,20 @@
       "meta": "MGM+",
       "section": "Top Picks",
       "updatedAt": "2026-11-23T03:13:40.202Z"
+    },
+    {
+      "title": "12 12 12",
+      "status": "watched",
+      "meta": "Apple TV+",
+      "section": "Top Picks",
+      "updatedAt": "2026-12-28T01:49:34.121Z"
+    },
+    {
+      "title": "East of Eden",
+      "status": "watched",
+      "meta": "Netflix",
+      "section": "Top Picks",
+      "updatedAt": "2026-12-28T01:49:36.323Z"
     }
   ],
   "dismissed": [
@@ -410,6 +424,31 @@
       "title": "Chef's Table, Volume 7",
       "section": "Top Picks",
       "dismissedAt": "2026-12-02T20:56:26.568Z"
+    },
+    {
+      "title": "KISS: End of the Road",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-28T01:49:26.996Z"
+    },
+    {
+      "title": "Ludwig, Christmas special",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-28T01:56:29.459Z"
+    },
+    {
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "section": "Currently Watching",
+      "dismissedAt": "2026-12-28T16:48:25.002Z"
+    },
+    {
+      "title": "Beyond Society",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-28T16:48:39.320Z"
+    },
+    {
+      "title": "A Couple of Lies",
+      "section": "Top Picks",
+      "dismissedAt": "2026-12-28T16:48:47.790Z"
     }
   ]
 }
